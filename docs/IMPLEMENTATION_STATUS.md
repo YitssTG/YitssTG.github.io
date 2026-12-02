@@ -12,6 +12,7 @@ Actualizado: 2026-12-02.
 - Portfolio Manager local con edición de proyectos, perfil, enlaces, pistas, archivos, galería y publicación con registro de comandos.
 - Astro 7, flujo de GitHub Actions y configuración de la URL raíz de GitHub Pages.
 - GitHub Pages configurado en modo `workflow`; commit `4b1e827` enviado a `main`. Ejecución [46944638793](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46944638793) completada con éxito. URL pública <https://yitsstg.github.io/> verificada con HTTP 200 y los cinco proyectos.
+- Botón Publicar local probado de extremo a extremo: GitHub Actions [46945652349](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46945652349) terminó con éxito y la página pública respondió HTTP 200.
 
 ## Pendiente antes de cerrar
 

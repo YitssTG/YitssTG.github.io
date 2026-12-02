@@ -23,6 +23,7 @@ Fecha: 2026-12-02. Commit publicado inicialmente: `4b1e827`.
 - POST `/api/preview`: pasos `check`, `build`, `preview`, `complete`, todos finalizados con éxito.
 - `npm run test:admin`: 10 comprobaciones automatizadas, incluyendo autenticación, origen, archivo falso, subida válida, edición, restauración, vista previa y aislamiento del bundle público.
 - `npm run test:content`: cinco proyectos, seis medios locales, descripciones bilingües y enlaces verificados.
+- POST `/api/publish` con el repositorio ya conectado: `remote`, `branch`, `check`, `content`, `build`, `stage`, `commit` (sin cambios), `push`, `github-pages` y `complete`, sin errores. La ejecución [46945652349](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46945652349) pasó por cola, ejecución y `completed/success`; la URL pública respondió HTTP 200.
 
 ## Recursos y seguridad
 

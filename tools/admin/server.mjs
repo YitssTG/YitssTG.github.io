@@ -93,6 +93,48 @@ function command(bin, args, onLine) {
     child.on('error', reject); child.on('close', code => code === 0 ? resolveCommand(output.trim()) : reject(new Error(`${bin} ${args.join(' ')} failed (${code})`)));
   });
 }
+function githubCredential() {
+  return new Promise((resolveCredential,reject) => {
+    const child = spawn('git',['credential','fill'],{cwd:root,windowsHide:true,env:{...process.env,GCM_INTERACTIVE:'Never',GIT_TERMINAL_PROMPT:'0'}});
+    let output = '';
+    child.stdout.on('data',chunk => { output += chunk.toString(); if (output.length > 20000) child.kill(); });
+    child.stderr.on('data',() => {});
+    child.on('error',reject);
+    child.on('close',code => {
+      const credential = output.match(/^password=(.*)$/m)?.[1];
+      if (code !== 0 || !credential) reject(new Error('GitHub authentication is unavailable in Git Credential Manager'));
+      else resolveCredential(credential);
+    });
+    child.stdin.end('protocol=https\nhost=github.com\n\n');
+  });
+}
+const githubBase = 'https://api.github.com/repos/YitssTG/YitssTG.github.io';
+function githubHeaders(credential) { return { Accept:'application/vnd.github+json', Authorization:`Bearer ${credential}`, 'X-GitHub-Api-Version':'2026-03-10', 'User-Agent':'IsmaelPortfolioManager' }; }
+async function dispatchAndWait(send, sha) {
+  const credential = await githubCredential();
+  send('github-pages','running','Starting GitHub Actions deployment');
+  const dispatchedAt = Date.now();
+  const dispatched = await fetch(`${githubBase}/actions/workflows/deploy.yml/dispatches`,{method:'POST',headers:{...githubHeaders(credential),'Content-Type':'application/json'},body:JSON.stringify({ref:'main'}),signal:AbortSignal.timeout(20000)});
+  if (!dispatched.ok) throw new Error(`GitHub Actions dispatch failed (HTTP ${dispatched.status})`);
+  let lastState = '';
+  for (let attempt = 0; attempt < 60; attempt++) {
+    await new Promise(resolveWait => setTimeout(resolveWait,5000));
+    const response = await fetch(`${githubBase}/actions/workflows/deploy.yml/runs?per_page=10`,{headers:githubHeaders(credential),signal:AbortSignal.timeout(20000)});
+    if (!response.ok) throw new Error(`Could not read GitHub Actions status (HTTP ${response.status})`);
+    const data = await response.json();
+    const run = data.workflow_runs?.find(item => item.head_sha === sha && item.event === 'workflow_dispatch' && Date.parse(item.created_at) >= dispatchedAt - 5000);
+    if (!run) continue;
+    const state = `${run.status}/${run.conclusion || '-'}`;
+    if (state !== lastState) { send('github-pages','running',`${state} · ${run.html_url}`); lastState = state; }
+    if (run.status !== 'completed') continue;
+    if (run.conclusion !== 'success') throw new Error(`GitHub Actions ended with ${run.conclusion}: ${run.html_url}`);
+    const page = await fetch('https://yitsstg.github.io/',{signal:AbortSignal.timeout(20000)});
+    if (!page.ok) throw new Error(`GitHub Pages deployment succeeded, but the public URL returned HTTP ${page.status}`);
+    send('github-pages','success',`Public site HTTP ${page.status}: https://yitsstg.github.io/`);
+    return;
+  }
+  throw new Error('Timed out waiting for GitHub Actions deployment');
+}
 function stream(res, operation) {
   res.writeHead(200, { 'Content-Type':'application/x-ndjson; charset=utf-8', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' });
   const send = (stage, status, message) => res.write(`${JSON.stringify({ stage, status, message })}\n`);
@@ -123,7 +165,8 @@ async function publish(send) {
     if (staged.trim()) await runStep(send,'commit','git',['-c','user.name=YitssTG','-c','user.email=YitssTG@users.noreply.github.com','commit','-m','Update portfolio content']);
     else send('commit','success','No content changes to commit');
     await runStep(send,'push','git',['push','origin','HEAD']);
-    send('github-pages','success','Push complete. GitHub Actions deployment may take several minutes.');
+    const sha = (await command('git',['rev-parse','HEAD'],() => {})).trim();
+    await dispatchAndWait(send,sha);
   });
 }
 async function sendFile(res, file) {

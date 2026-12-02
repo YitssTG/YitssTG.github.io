@@ -11,3 +11,4 @@
 - Añadidos GitHub Actions, README y documentación operativa.
 - Actualizado Astro a 7.4.14 tras una auditoría que detectó vulnerabilidades en la versión inicial; la nueva instalación reportó cero vulnerabilidades.
 - Configurado GitHub Pages con GitHub Actions mediante la API oficial, enviado el proyecto a `main` y verificada la publicación pública en <https://yitsstg.github.io/>.
+- El botón Publicar del Portfolio Manager ahora inicia explícitamente GitHub Actions tras el push, espera el resultado del workflow y verifica HTTP 200 en la URL pública. La prueba integral terminó correctamente.
