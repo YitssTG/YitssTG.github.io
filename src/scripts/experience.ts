@@ -1,7 +1,6 @@
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let language: 'en' | 'es' = localStorage.getItem('ic-language') === 'es' ? 'es' : 'en';
-const tr = (en: string, es: string) => language === 'es' ? es : en;
+const tr = (_en: string, es: string) => es;
 
 const progressBar = byId<HTMLElement>('progress-bar');
 const updateProgress = () => {
@@ -16,13 +15,13 @@ const mobileNav = byId<HTMLElement>('mobile-nav');
 const closeMenu = () => {
   mobileNav.hidden = true;
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Open menu');
+  menuButton.setAttribute('aria-label', 'Abrir menú');
 };
 menuButton.addEventListener('click', () => {
   const opening = mobileNav.hidden;
   mobileNav.hidden = !opening;
   menuButton.setAttribute('aria-expanded', String(opening));
-  menuButton.setAttribute('aria-label', opening ? 'Close menu' : 'Open menu');
+  menuButton.setAttribute('aria-label', opening ? 'Cerrar menú' : 'Abrir menú');
 });
 mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 window.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
@@ -148,7 +147,7 @@ function drawFlight(time: number) {
     ctx.beginPath(); ctx.moveTo(width / 2 - 58, y); ctx.lineTo(width / 2 - 39, y); ctx.moveTo(width / 2 + 39, y); ctx.lineTo(width / 2 + 58, y); ctx.stroke();
   }
   ctx.fillStyle = '#d6ffa5'; ctx.font = '10px DM Mono, monospace';
-  ctx.fillText(flightActive ? 'CONTROL ACTIVE' : 'STANDBY', 16, height / 2 + 4);
+  ctx.fillText(flightActive ? 'CONTROL ACTIVO' : 'EN ESPERA', 16, height / 2 + 4);
 }
 
 const swarmCanvas = byId<HTMLCanvasElement>('swarm-canvas');
@@ -166,7 +165,7 @@ swarmButton.addEventListener('click', () => {
   attract = !attract;
   swarmButton.textContent = attract ? tr('Switch to orbit','Cambiar a órbita') : tr('Switch to attract','Cambiar a atracción');
   swarmButton.setAttribute('aria-pressed', String(attract));
-  swarmMode.textContent = `MODE: ${attract ? 'ATTRACT' : 'ORBIT'}`;
+  swarmMode.textContent = `MODO: ${attract ? 'ATRACCIÓN' : 'ÓRBITA'}`;
 });
 swarmCanvas.addEventListener('pointermove', (event) => {
   const rect = swarmCanvas.getBoundingClientRect();
@@ -241,7 +240,7 @@ const stepButtons: HTMLButtonElement[][] = [];
   pattern[drum].forEach((active, index) => {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'seq-step';
-    button.setAttribute('aria-label', `${drum} step ${index + 1}`);
+    button.setAttribute('aria-label', `${{kick:'Bombo',snare:'Caja',hat:'Platillo'}[drum]} paso ${index + 1}`);
     button.setAttribute('aria-pressed', String(active));
     button.addEventListener('click', () => {
       pattern[drum][index] = !pattern[drum][index];
@@ -306,68 +305,13 @@ tempoInput.addEventListener('input', () => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
 window.addEventListener('pagehide', () => { stopAudio(); void audioContext?.close(); });
 
-const languageButton = byId<HTMLButtonElement>('language-toggle');
-function applyLanguage() {
-  document.documentElement.lang = language;
-  languageButton.textContent = language === 'en' ? 'ES' : 'EN';
-  languageButton.setAttribute('aria-label', language === 'en' ? 'Cambiar a español' : 'Switch to English');
-  document.querySelectorAll<HTMLElement>('[data-en][data-es]').forEach(element => {
-    element.textContent = element.dataset[language] || element.dataset.en || '';
+const tracks = [...document.querySelectorAll<HTMLAudioElement>('.music-track audio')];
+tracks.forEach(track => {
+  const state = track.closest('.music-track')?.querySelector<HTMLElement>('.music-track-state');
+  track.addEventListener('play', () => {
+    tracks.filter(other => other !== track).forEach(other => other.pause());
+    if (state) state.textContent = 'REPRODUCIENDO';
   });
-  const html: Record<string, [string, string]> = {
-    '.header-cta':['Let\'s talk <span aria-hidden="true">↗</span>','Hablemos <span aria-hidden="true">↗</span>'],
-    '.hero-pretitle':['Hello, I\'m Ismael Carrasco.','Hola, soy Ismael Carrasco.'],
-    '.hero h1':['I build <span class="italic-accent">worlds</span><br>you can <span class="outline-word">feel.</span>','Creo <span class="italic-accent">mundos</span><br>para <span class="outline-word">sentir.</span>'],
-    '.hero-description':['Game Developer & Creative Designer exploring the space between systems, interaction, and emotion.','Desarrollador de videojuegos y diseñador creativo que explora el espacio entre sistemas, interacción y emoción.'],
-    '.hero-actions .button':['Explore my work <span class="button-icon" aria-hidden="true">↘</span>','Explora mi trabajo <span class="button-icon" aria-hidden="true">↘</span>'],
-    '.hero-actions .text-link':['Enter the interactive lab <span aria-hidden="true">↗</span>','Visita el laboratorio interactivo <span aria-hidden="true">↗</span>'],
-    '.intro h2':['Code is my medium.<br><span>Experience is the result.</span>','El código es mi medio.<br><span>La experiencia es el resultado.</span>'],
-    '.projects-heading h2':['Selected <em>projects.</em>','Proyectos <em>seleccionados.</em>'],
-    '.lab-heading h2':['Don\'t just look.<br><em>Play.</em>','No solo mires.<br><em>Juega.</em>'],
-    '.music h2':['Hear the<br><em>experience.</em>','Escucha la<br><em>experiencia.</em>'],
-    '.capability-header h2':['From prototype<br>to <em>playable reality.</em>','Del prototipo<br>a una <em>realidad jugable.</em>'],
-    '.about-copy h2':['Curiosity is<br>the <em>engine.</em>','La curiosidad es<br>el <em>motor.</em>'],
-    '.contact h2':['Let\'s make<br><em>something real.</em>','Hagamos<br><em>algo real.</em>']
-  };
-  for (const [selector, variants] of Object.entries(html)) {
-    const element = document.querySelector<HTMLElement>(selector);
-    if (element) element.innerHTML = variants[language === 'es' ? 1 : 0];
-  }
-  const copy: Record<string, [string, string]> = {
-    '.intro-copy p:first-child':['I create interactive systems that invite people to explore, experiment, and connect. My practice spans game development, simulation, software engineering, and sound.','Creo sistemas interactivos que invitan a explorar, experimentar y conectar. Mi trabajo abarca videojuegos, simulación, ingeniería de software y sonido.'],
-    '.intro-copy p.muted':['The experiments below are live, small-scale demonstrations built for this portfolio.','Los experimentos interactivos de esta página son demostraciones creadas para este portafolio.'],
-    '.projects-heading>p':['Five projects across my creative and technical practice. Explore the work, then visit the interactive lab below.','Cinco proyectos de mi práctica creativa y técnica. Explóralos y visita el laboratorio interactivo.'],
-    '.lab-heading>p':['These original browser experiments turn my core disciplines into something you can touch. Use the controls and see the systems respond.','Estos experimentos originales llevan mis disciplinas al navegador. Usa los controles y observa cómo responden los sistemas.'],
-    '.lab-card-flight .card-content>p':['Steer a compact flight simulation. Banking, speed, and horizon react in real time.','Controla una pequeña simulación de vuelo. La inclinación, velocidad y horizonte responden en tiempo real.'],
-    '.lab-card-swarm .card-content>p':['Watch simple steering rules create complex motion. Shift the field to change the swarm.','Observa cómo reglas sencillas generan movimiento complejo. Mueve el campo para cambiar el enjambre.'],
-    '.lab-card-audio .card-content>p':['Compose a loop from synthesized sounds. Every note is generated directly in the browser.','Compón un ritmo con sonidos sintetizados. Cada nota se genera directamente en el navegador.'],
-    '.lab-note':['✳ Every experiment is designed to run locally in your browser. Audio starts only when you press play.','✳ Cada experimento funciona en tu navegador. El audio comienza solo cuando pulsas reproducir.'],
-    '.capability-header>p':['Technical breadth with a creative point of view.','Amplitud técnica con una mirada creativa.'],
-    '.capability-grid>div:nth-child(1) p':['Gameplay systems, mechanics, interactive prototypes, and simulation development.','Sistemas de juego, mecánicas, prototipos interactivos y simuladores.'],
-    '.capability-grid>div:nth-child(2) p':['Programming, multiplayer and networking, artificial intelligence, and interactive experiences.','Programación, multijugador y redes, inteligencia artificial y experiencias interactivas.'],
-    '.capability-grid>div:nth-child(3) p':['3D environment development, creative design, and music production working together.','Desarrollo de entornos 3D, diseño creativo y producción musical en conjunto.'],
-    '.contact-grid>div:first-child>p:not(.overline)':['Games, simulations, interactive worlds, or sound. I\'m open to collaborations that push ideas beyond the expected.','Videojuegos, simuladores, mundos interactivos o sonido. Estoy abierto a colaboraciones que lleven las ideas más allá de lo esperado.']
-  };
-  for (const [selector, variants] of Object.entries(copy)) {
-    const element = document.querySelector<HTMLElement>(selector);
-    if (element) element.textContent = variants[language === 'es' ? 1 : 0];
-  }
-  const desktop = ['Work','Interactive lab','Music','About'];
-  const desktopEs = ['Proyectos','Laboratorio','Música','Sobre mí'];
-  document.querySelectorAll<HTMLElement>('.desktop-nav a').forEach((element,index) => { element.textContent = (language === 'es' ? desktopEs : desktop)[index]; });
-  const mobile = ['Work','Interactive lab','Music','About','Contact'];
-  const mobileEs = ['Proyectos','Laboratorio','Música','Sobre mí','Contacto'];
-  document.querySelectorAll<HTMLElement>('.mobile-nav a').forEach((element,index) => { element.textContent = (language === 'es' ? mobileEs : mobile)[index]; });
-  const projectLinks = language === 'es' ? 'Ver en itch.io' : 'View on itch.io';
-  document.querySelectorAll<HTMLElement>('.project-link').forEach(element => { element.innerHTML = `${projectLinks} <span aria-hidden="true">↗</span>`; });
-  document.querySelectorAll<HTMLElement>('.project-details summary').forEach(element => { element.textContent = language === 'es' ? 'Explorar material del proyecto' : 'Explore project media'; });
-  const rhythm = document.querySelector<HTMLElement>('.music-copy .text-link');
-  if (rhythm) rhythm.innerHTML = language === 'es' ? 'Prueba el secuenciador <span aria-hidden="true">↗</span>' : 'Try the rhythm engine <span aria-hidden="true">↗</span>';
-  const back = document.querySelector<HTMLElement>('.site-footer a');
-  if (back) back.innerHTML = language === 'es' ? 'Volver arriba <span aria-hidden="true">↑</span>' : 'Back to top <span aria-hidden="true">↑</span>';
-  flightButton.textContent = flightActive ? tr('Pause flight','Pausar vuelo') : tr('Start flight','Iniciar vuelo');
-  swarmButton.textContent = attract ? tr('Switch to orbit','Cambiar a órbita') : tr('Switch to attract','Cambiar a atracción');
-  audioButton.textContent = timer === undefined ? tr('Play sequence','Reproducir secuencia') : tr('Stop sequence','Detener secuencia');
-}
-languageButton.addEventListener('click', () => { language = language === 'en' ? 'es' : 'en'; localStorage.setItem('ic-language',language); applyLanguage(); });
-applyLanguage();
+  track.addEventListener('pause', () => { if (state) state.textContent = 'EN PAUSA'; });
+  track.addEventListener('ended', () => { if (state) state.textContent = 'LISTA PARA ESCUCHAR'; });
+});

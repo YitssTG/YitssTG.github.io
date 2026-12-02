@@ -4,11 +4,11 @@ Actualizado: 2026-12-02.
 
 ## Implementado
 
-- Portafolio Astro estático con identidad IC, diseño adaptable, navegación móvil y selector EN/ES.
+- Portafolio Astro estático en español con identidad IC, diseño adaptable y navegación móvil. La presentación destaca nombre, perfil, trabajo y música de Ismael.
 - Cinco proyectos seleccionados: CyberDefense Coop, Taki Onqoy, Simulador de Avión, MythForge y Gatibara: Time To Hunt. Step GO fue retirado por instrucción posterior y confirmación explícita del usuario.
 - Portadas WebP reales para CyberDefense, Simulador, MythForge y Gatibara; dos capturas de Gatibara en galería y video enlazado desde itch.io.
 - Laboratorio interactivo: simulación de vuelo, enjambre y secuenciador de audio con Web Audio.
-- Sección Music & Sound Design independiente.
+- Sección independiente de música y diseño sonoro con cinco reproductores: SpaceGame, MenuLost, SierraGame, GameV3 y Game (Menu). Los OGG aportados por el usuario se convirtieron a MP3 para la web.
 - Portfolio Manager local con edición de proyectos, perfil, enlaces, pistas, archivos, galería y publicación con registro de comandos.
 - Astro 7, flujo de GitHub Actions y configuración de la URL raíz de GitHub Pages.
 - GitHub Pages configurado en modo `workflow`; commit `4b1e827` enviado a `main`. Ejecución [46944638793](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46944638793) completada con éxito. URL pública <https://yitsstg.github.io/> verificada con HTTP 200 y los cinco proyectos.
@@ -17,7 +17,7 @@ Actualizado: 2026-12-02.
 ## Pendiente antes de cerrar
 
 - Completar la revisión visual en navegador si la herramienta de interfaz vuelve a estar disponible. En este turno, Computer Use se detuvo porque no pudo identificar la URL del navegador en Windows; el navegador integrado tampoco alcanzó `localhost`.
-- Añadir fotografía, CV, música original y material de Taki Onqoy cuando el usuario los proporcione.
+- Añadir fotografía profesional, CV y material de Taki Onqoy cuando el usuario los proporcione. Las cinco pistas originales ya están incorporadas.
 
 ## Arquitectura
 

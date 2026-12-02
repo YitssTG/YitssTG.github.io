@@ -1,26 +1,26 @@
-# Ismael Carrasco — Portfolio
+# Ismael Carrasco — Portafolio
 
-Interactive, static Astro portfolio for Ismael Santiago Carrasco Huamán. The public website and the local Portfolio Manager are separate applications.
+Portafolio interactivo en español de Ismael Santiago Carrasco Huamán, construido con Astro. Incluye cinco proyectos, una biografía personal, cinco piezas musicales reproducibles y un laboratorio interactivo. El sitio público y el administrador local son aplicaciones separadas.
 
-Public site: <https://yitsstg.github.io/>
+Sitio público: <https://yitsstg.github.io/>
 
-## Local development
+## Desarrollo local
 
 ```bash
 npm ci
 npm run dev
 ```
 
-`npm run check` validates Astro/TypeScript. `npm run build` creates the static site in `dist/`.
+`npm run check` valida Astro/TypeScript. `npm run build` genera el sitio estático en `dist/`.
 
-## Portfolio Manager (Windows)
+## Administrador local (Windows)
 
-Double-click `Abrir_Administrador.bat`, or run `npm run admin`, then open `http://127.0.0.1:4177/`. The manager runs only on loopback. It edits `src/data/portfolio.json`, accepts images, audio, video and PDF uploads into `public/media/`, and converts supported images to WebP in the browser. Its preview and publish panels show the actual result of each command.
+Haz doble clic en `Abrir_Administrador.bat` o ejecuta `npm run admin`, y abre `http://127.0.0.1:4177/`. El administrador funciona únicamente en este equipo. Edita `src/data/portfolio.json`, permite subir imágenes, audios MP3/WAV/OGG, videos y PDF a `public/media/`, y convierte las imágenes compatibles a WebP. Las pantallas de vista previa y publicación muestran el resultado real de cada operación.
 
-The manager's code is tracked for use on this computer, but is **not** included in the static `dist/` deployment. A local backup is created in `.local-backups/` on each save.
+El código del administrador está en el repositorio para uso local, pero **no** se incluye en el despliegue estático `dist/`. Cada guardado crea una copia local en `.local-backups/`.
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` builds and deploys on pushes to `main` or `master`. Select **Settings → Pages → Build and deployment → GitHub Actions** if the repository has not enabled it yet. The Astro site is configured for `https://yitsstg.github.io/`.
+El flujo `.github/workflows/deploy.yml` compila y publica al recibir cambios en `main` o `master`. GitHub Pages ya está configurado para usar GitHub Actions. El sitio Astro apunta a `https://yitsstg.github.io/`.
 
-Content and media are described in [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md). Deployment instructions and QA results are in `docs/`.
+La guía de contenido y medios está en [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md). Las instrucciones de despliegue y resultados de pruebas están en `docs/`.

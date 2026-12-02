@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 2026-12-02 — Presentación personal y música original
+
+- Reescrita la página pública en español, con biografía más visible y texto más breve. Se eliminaron las secciones genéricas y el selector de idioma público.
+- Incorporadas cinco piezas de audio proporcionadas por Ismael. Los originales OGG se conservaron fuera del repositorio y se generaron copias MP3 para reproducción web.
+- Añadidos reproductores accesibles con carga diferida, reproducción de una pista a la vez y estado en español.
+- Adaptado el Portfolio Manager para aceptar también archivos OGG y traducidos sus campos visibles.
+- Actualizados los metadatos sociales y las pruebas de contenido y subida de audio.
+
 ## 2026-12-02 — Portfolio V2
 
 - Creado el proyecto Astro desde una carpeta que contenía únicamente `.git`.

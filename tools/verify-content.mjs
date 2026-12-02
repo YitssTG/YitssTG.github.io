@@ -25,6 +25,7 @@ for (const project of content.projects) {
   if (project.url) assert.match(project.url,/^https:\/\//);
 }
 for (const track of content.music.tracks) add(track.file);
+assert.equal(content.music.tracks.length,5,'Expected five playable music tracks');
 for (const path of media) {
   assert.match(path,/^\/media\/[a-zA-Z0-9._-]+$/);
   const file = resolve(root,'public',path.slice(1));
@@ -37,5 +38,9 @@ for (const path of media) {
     assert.equal(head.toString('ascii',0,4),'RIFF');
     assert.equal(head.toString('ascii',8,12),'WEBP');
   }
+  if (path.endsWith('.mp3')) {
+    const data = await readFile(file);
+    assert.ok(data.toString('ascii',0,3) === 'ID3' || (data[0] === 255 && (data[1] & 224) === 224),`Invalid MP3: ${path}`);
+  }
 }
-console.log(`Content QA: ${content.projects.length} projects, ${media.size} local media files, bilingual descriptions and links verified.`);
+console.log(`Content QA: ${content.projects.length} projects, ${content.music.tracks.length} playable tracks, ${media.size} local media files, bilingual descriptions and links verified.`);

@@ -16,17 +16,17 @@ const port = Number(process.env.PORTFOLIO_ADMIN_PORT || 4177);
 const token = randomBytes(24).toString('hex');
 const expectedRemote = 'https://github.com/yitsstg/yitsstg.github.io.git';
 
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.webp':'image/webp', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.mp3':'audio/mpeg', '.wav':'audio/wav', '.mp4':'video/mp4', '.webm':'video/webm', '.pdf':'application/pdf', '.json':'application/json' };
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.webp':'image/webp', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.mp3':'audio/mpeg', '.wav':'audio/wav', '.ogg':'audio/ogg', '.mp4':'video/mp4', '.webm':'video/webm', '.pdf':'application/pdf', '.json':'application/json' };
 const uploadTypes = {
   image: { 'image/webp':'.webp', 'image/png':'.png', 'image/jpeg':'.jpg' },
-  audio: { 'audio/mpeg':'.mp3', 'audio/mp3':'.mp3', 'audio/wav':'.wav', 'audio/x-wav':'.wav' },
+  audio: { 'audio/mpeg':'.mp3', 'audio/mp3':'.mp3', 'audio/wav':'.wav', 'audio/x-wav':'.wav', 'audio/ogg':'.ogg', 'application/ogg':'.ogg' },
   video: { 'video/mp4':'.mp4', 'video/webm':'.webm' },
   cv: { 'application/pdf':'.pdf' }
 };
 const limits = { image: 25 * 1024 * 1024, audio: 50 * 1024 * 1024, video: 250 * 1024 * 1024, cv: 20 * 1024 * 1024 };
 
 function json(res, code, body) { res.writeHead(code, { 'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store' }); res.end(JSON.stringify(body)); }
-function readBody(req, max) { return new Promise((resolveBody, reject) => { const parts = []; let size = 0; req.on('data', chunk => { size += chunk.length; if (size > max) { reject(new Error('File or request too large')); req.destroy(); } else parts.push(chunk); }); req.on('end', () => resolveBody(Buffer.concat(parts))); req.on('error', reject); }); }
+function readBody(req, max) { return new Promise((resolveBody, reject) => { const parts = []; let size = 0; req.on('data', chunk => { size += chunk.length; if (size > max) { reject(new Error('El archivo o la solicitud es demasiado grande')); req.destroy(); } else parts.push(chunk); }); req.on('end', () => resolveBody(Buffer.concat(parts))); req.on('error', reject); }); }
 function cleanText(value, max = 5000) { return typeof value === 'string' ? value.trim().slice(0, max) : ''; }
 function cleanMedia(value) { const text = cleanText(value, 400); return /^\/media\/[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(text) ? text : ''; }
 function cleanList(value) { return Array.isArray(value) ? value.slice(0, 80).map(cleanMedia).filter(Boolean) : []; }
@@ -46,6 +46,7 @@ function matchesSignature(data, type) {
   if (type === 'image/jpeg') return data[0] === 255 && data[1] === 216 && data[2] === 255;
   if (type === 'audio/mpeg' || type === 'audio/mp3') return data.toString('ascii',0,3) === 'ID3' || (data[0] === 255 && (data[1] & 224) === 224);
   if (type === 'audio/wav' || type === 'audio/x-wav') return data.toString('ascii',0,4) === 'RIFF' && data.toString('ascii',8,12) === 'WAVE';
+  if (type === 'audio/ogg' || type === 'application/ogg') return data.toString('ascii',0,4) === 'OggS';
   if (type === 'video/mp4') return data.toString('ascii',4,8) === 'ftyp';
   if (type === 'video/webm') return data.subarray(0,4).equals(Buffer.from([26,69,223,163]));
   if (type === 'application/pdf') return data.toString('ascii',0,5) === '%PDF-';
@@ -53,14 +54,14 @@ function matchesSignature(data, type) {
 }
 function localized(value) { return { en: cleanText(value?.en), es: cleanText(value?.es) }; }
 function validateContent(input) {
-  if (!input || typeof input !== 'object' || !Array.isArray(input.projects)) throw new Error('Invalid portfolio data');
+  if (!input || typeof input !== 'object' || !Array.isArray(input.projects)) throw new Error('Datos del portafolio no válidos');
   const ids = new Set();
   const projects = input.projects.slice(0, 50).map((item, index) => {
     const title = cleanText(item?.title, 120);
-    if (!title) throw new Error(`Project ${index + 1} needs a title`);
+    if (!title) throw new Error(`Project ${index + 1} necesita un título`);
     const rawId = cleanText(item?.id, 80).toLowerCase();
     const id = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rawId) ? rawId : `project-${index + 1}`;
-    if (ids.has(id)) throw new Error(`Duplicate project ID: ${id}`);
+    if (ids.has(id)) throw new Error(`Identificador de proyecto duplicado: ${id}`);
     ids.add(id);
     return { id, title, subtitle:localized(item?.subtitle), description:localized(item?.description), cover:cleanMedia(item?.cover), gallery:cleanList(item?.gallery), videos:cleanList(item?.videos), youtube:Array.isArray(item?.youtube) ? item.youtube.slice(0, 30).map(youtubeEmbed).filter(Boolean) : [], audio:cleanList(item?.audio), url:cleanUrl(item?.url) };
   });
@@ -112,7 +113,7 @@ const githubBase = 'https://api.github.com/repos/YitssTG/YitssTG.github.io';
 function githubHeaders(credential) { return { Accept:'application/vnd.github+json', Authorization:`Bearer ${credential}`, 'X-GitHub-Api-Version':'2026-03-10', 'User-Agent':'IsmaelPortfolioManager' }; }
 async function dispatchAndWait(send, sha) {
   const credential = await githubCredential();
-  send('github-pages','running','Starting GitHub Actions deployment');
+  send('github-pages','running','Iniciando el despliegue de GitHub Actions');
   const dispatchedAt = Date.now();
   const dispatched = await fetch(`${githubBase}/actions/workflows/deploy.yml/dispatches`,{method:'POST',headers:{...githubHeaders(credential),'Content-Type':'application/json'},body:JSON.stringify({ref:'main'}),signal:AbortSignal.timeout(20000)});
   if (!dispatched.ok) throw new Error(`GitHub Actions dispatch failed (HTTP ${dispatched.status})`);
@@ -120,50 +121,50 @@ async function dispatchAndWait(send, sha) {
   for (let attempt = 0; attempt < 60; attempt++) {
     await new Promise(resolveWait => setTimeout(resolveWait,5000));
     const response = await fetch(`${githubBase}/actions/workflows/deploy.yml/runs?per_page=10`,{headers:githubHeaders(credential),signal:AbortSignal.timeout(20000)});
-    if (!response.ok) throw new Error(`Could not read GitHub Actions status (HTTP ${response.status})`);
+    if (!response.ok) throw new Error(`No se pudo leer el estado de GitHub Actions (HTTP ${response.status})`);
     const data = await response.json();
     const run = data.workflow_runs?.find(item => item.head_sha === sha && item.event === 'workflow_dispatch' && Date.parse(item.created_at) >= dispatchedAt - 5000);
     if (!run) continue;
     const state = `${run.status}/${run.conclusion || '-'}`;
     if (state !== lastState) { send('github-pages','running',`${state} · ${run.html_url}`); lastState = state; }
     if (run.status !== 'completed') continue;
-    if (run.conclusion !== 'success') throw new Error(`GitHub Actions ended with ${run.conclusion}: ${run.html_url}`);
+    if (run.conclusion !== 'success') throw new Error(`GitHub Actions terminó con ${run.conclusion}: ${run.html_url}`);
     const page = await fetch('https://yitsstg.github.io/',{signal:AbortSignal.timeout(20000)});
-    if (!page.ok) throw new Error(`GitHub Pages deployment succeeded, but the public URL returned HTTP ${page.status}`);
-    send('github-pages','success',`Public site HTTP ${page.status}: https://yitsstg.github.io/`);
+    if (!page.ok) throw new Error(`El despliegue terminó, pero la URL pública respondió HTTP ${page.status}`);
+    send('github-pages','success',`Sitio público HTTP ${page.status}: https://yitsstg.github.io/`);
     return;
   }
-  throw new Error('Timed out waiting for GitHub Actions deployment');
+  throw new Error('Se agotó el tiempo de espera de GitHub Actions');
 }
 function stream(res, operation) {
   res.writeHead(200, { 'Content-Type':'application/x-ndjson; charset=utf-8', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' });
   const send = (stage, status, message) => res.write(`${JSON.stringify({ stage, status, message })}\n`);
-  operation(send).then(() => { send('complete','success','Operation complete'); res.end(); }).catch(error => { send('complete','error',error.message); res.end(); });
+  operation(send).then(() => { send('complete','success','Operación completada'); res.end(); }).catch(error => { send('complete','error',error.message); res.end(); });
 }
 let operationBusy = false;
-async function withLock(task) { if (operationBusy) throw new Error('Another operation is running'); operationBusy = true; try { await task(); } finally { operationBusy = false; } }
+async function withLock(task) { if (operationBusy) throw new Error('Ya hay otra operación en curso'); operationBusy = true; try { await task(); } finally { operationBusy = false; } }
 async function runStep(send, stage, bin, args) {
   send(stage,'running',`${bin} ${args.join(' ')}`);
   const output = await command(bin, args, line => send(stage,'log',line));
-  send(stage,'success',`${stage} completed`);
+  send(stage,'success',`${stage} completado`);
   return output;
 }
 async function buildPreview(send) { await withLock(async () => { await runStep(send,'check','npm',['run','check']); await runStep(send,'content','npm',['run','test:content']); await runStep(send,'build','npm',['run','build']); send('preview','success',`http://127.0.0.1:${port}/preview/`); }); }
 async function publish(send) {
   await withLock(async () => {
     const remote = await runStep(send,'remote','git',['remote','get-url','origin']);
-    if (remote.toLowerCase().replace(/\/$/,'').replace(/\.git$/,'') !== expectedRemote.replace(/\.git$/,'')) throw new Error('Origin does not match YitssTG/YitssTG.github.io');
+    if (remote.toLowerCase().replace(/\/$/,'').replace(/\.git$/,'') !== expectedRemote.replace(/\.git$/,'')) throw new Error('El repositorio remoto no coincide con YitssTG/YitssTG.github.io');
     const branch = await runStep(send,'branch','git',['branch','--show-current']);
-    if (!['main','master'].includes(branch.trim())) throw new Error('Publish from main or master only');
+    if (!['main','master'].includes(branch.trim())) throw new Error('Solo se puede publicar desde main o master');
     await runStep(send,'check','npm',['run','check']);
     await runStep(send,'content','npm',['run','test:content']);
     await runStep(send,'build','npm',['run','build']);
     await runStep(send,'stage','git',['add','-A','--','src/data/portfolio.json','public/media']);
     const staged = await command('git',['diff','--cached','--name-only'],() => {});
     const unexpected = staged.split(/\r?\n/).filter(Boolean).filter(name => name !== 'src/data/portfolio.json' && !name.startsWith('public/media/'));
-    if (unexpected.length) throw new Error(`Unrelated staged changes require separate review: ${unexpected.join(', ')}`);
+    if (unexpected.length) throw new Error(`Hay cambios ajenos en el índice que requieren revisión: ${unexpected.join(', ')}`);
     if (staged.trim()) await runStep(send,'commit','git',['-c','user.name=YitssTG','-c','user.email=YitssTG@users.noreply.github.com','commit','-m','Update portfolio content']);
-    else send('commit','success','No content changes to commit');
+    else send('commit','success','No hay cambios de contenido para confirmar');
     await runStep(send,'push','git',['push','origin','HEAD']);
     const sha = (await command('git',['rev-parse','HEAD'],() => {})).trim();
     await dispatchAndWait(send,sha);
@@ -171,11 +172,11 @@ async function publish(send) {
 }
 async function sendFile(res, file) {
   const info = await stat(file);
-  if (!info.isFile()) throw new Error('Not a file');
+  if (!info.isFile()) throw new Error('No es un archivo');
   res.writeHead(200, { 'Content-Type':mime[extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length':info.size, 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' });
   createReadStream(file).pipe(res);
 }
-function safePath(base, path) { const file = resolve(base, `.${path}`); if (relative(base,file).startsWith('..') || !file.startsWith(base)) throw new Error('Invalid path'); return file; }
+function safePath(base, path) { const file = resolve(base, `.${path}`); if (relative(base,file).startsWith('..') || !file.startsWith(base)) throw new Error('Ruta no válida'); return file; }
 const server = createServer(async (req,res) => {
   try {
     const host = req.headers.host || '';
@@ -200,13 +201,13 @@ const server = createServer(async (req,res) => {
     if (url.pathname === '/api/content' && req.method === 'PUT') return json(res,200,await saveContent(JSON.parse((await readBody(req,1024*1024)).toString('utf8'))));
     if (url.pathname === '/api/upload' && req.method === 'POST') {
       const kind = url.searchParams.get('kind');
-      if (!Object.hasOwn(uploadTypes,kind)) throw new Error('Invalid media type');
+      if (!Object.hasOwn(uploadTypes,kind)) throw new Error('Tipo de medio no válido');
       const type = (req.headers['content-type'] || '').split(';')[0];
       const ext = uploadTypes[kind][type];
-      if (!ext) throw new Error('Unsupported file type');
+      if (!ext) throw new Error('Tipo de archivo no admitido');
       const data = await readBody(req,limits[kind]);
-      if (!data.length) throw new Error('Empty file');
-      if (!matchesSignature(data,type)) throw new Error('File content does not match its declared type');
+      if (!data.length) throw new Error('El archivo está vacío');
+      if (!matchesSignature(data,type)) throw new Error('El contenido del archivo no coincide con el tipo declarado');
       const slug = (url.searchParams.get('name') || kind).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,45) || kind;
       const filename = `${slug}-${randomBytes(5).toString('hex')}${ext}`;
       await mkdir(mediaDir,{recursive:true});

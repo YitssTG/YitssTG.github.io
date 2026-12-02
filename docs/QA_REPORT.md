@@ -1,5 +1,18 @@
 # Informe de QA
 
+## Actualización del 2026-12-02: versión en español y música
+
+- `npm run check`: 0 errores, 0 advertencias y 0 sugerencias.
+- `npm run build`: correcto; una página estática generada.
+- `npm run test:content`: cinco proyectos, cinco pistas MP3 reproducibles y once medios locales presentes; firmas MP3 y WebP válidas.
+- `npm run test:admin`: once comprobaciones correctas, incluida subida OGG, validación de archivos falsos, guardado, restauración, vista previa y aislamiento del administrador.
+- `npm audit --omit=dev --audit-level=high`: cero vulnerabilidades. La primera consulta dentro del entorno restringido no pudo resolver npm; la consulta autorizada posterior terminó correctamente.
+- Comprobación estática: `lang="es"`, navegación y controles públicos en español; los audios usan `preload="none"` y un solo reproductor activo a la vez.
+- HTML compilado: se verificaron los cinco nombres de pistas, cinco controles `<audio>`, los proyectos definitivos y la ausencia de código del administrador y del selector de idioma antiguo.
+- Decodificación completa con FFmpeg de los cinco MP3: correcta.
+- Revisión visual: Edge en modo sin interfaz no produjo capturas en este entorno; la inspección visual de escritorio y móvil sigue pendiente. Esto limita la verificación estética, aunque las reglas adaptables y la compilación pasaron.
+- Despliegue de esta actualización: pendiente hasta que se complete el push y la ejecución de GitHub Actions.
+
 Fecha: 2026-12-02. Commit publicado inicialmente: `4b1e827`.
 
 ## Compilación y tipos

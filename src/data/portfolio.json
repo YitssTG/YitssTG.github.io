@@ -2,10 +2,10 @@
   "profile": {
     "name": "Ismael Santiago Carrasco Huamán",
     "brand": "Ismael Carrasco",
-    "title": "Game Developer & Creative Designer",
+    "title": "Desarrollador de videojuegos y diseñador creativo",
     "bio": {
       "en": "I build interactive systems where code, design, simulation, and sound come together.",
-      "es": "Creo sistemas interactivos en los que se unen código, diseño, simulación y sonido."
+      "es": "Soy Ismael Santiago Carrasco Huamán. Desarrollo videojuegos y simuladores, programo experiencias interactivas y produzco música. Me interesa combinar sistemas sólidos con una identidad visual y sonora propia."
     },
     "photo": "",
     "cv": "",
@@ -117,8 +117,29 @@
   "music": {
     "description": {
       "en": "Sound is part of how an interactive world communicates. This space is reserved for original music and sound design work.",
-      "es": "El sonido es parte de cómo se comunica un mundo interactivo. Este espacio está reservado para música original y diseño sonoro."
+      "es": "También compongo música para experiencias interactivas. Aquí puedes escuchar cinco piezas que forman parte de mi trabajo creativo."
     },
-    "tracks": []
+    "tracks": [
+      {
+        "title": "SpaceGame",
+        "file": "/media/space-game.mp3"
+      },
+      {
+        "title": "MenuLost",
+        "file": "/media/menu-lost.mp3"
+      },
+      {
+        "title": "SierraGame",
+        "file": "/media/sierra-game.mp3"
+      },
+      {
+        "title": "GameV3",
+        "file": "/media/game-v3.mp3"
+      },
+      {
+        "title": "Game (Menu)",
+        "file": "/media/game-menu.mp3"
+      }
+    ]
   }
 }

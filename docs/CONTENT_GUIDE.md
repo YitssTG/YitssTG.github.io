@@ -18,8 +18,12 @@ Las imágenes optimizadas están en `public/media/`. El panel acepta PNG, JPG y 
 
 Los enlaces GitHub, LinkedIn e itch.io están cargados. No se publicó una dirección de correo obtenida de la configuración de Git porque el usuario no la indicó como contacto público.
 
-Faltan fotografía profesional, CV en PDF y archivos MP3/WAV de música o diseño sonoro. Se pueden añadir desde las pestañas **Perfil y enlaces** y **Música y sonido**. El secuenciador audible del laboratorio es una demo generada en el navegador, no una pista musical publicada.
+El perfil público de LinkedIn no permitió consultar sus detalles desde este entorno. La biografía usa únicamente el nombre, especialidades y proyectos confirmados por Ismael; no se añadieron empleos, estudios ni premios sin verificar.
+
+Se publican cinco piezas proporcionadas por Ismael: SpaceGame, MenuLost, SierraGame, GameV3 y Game (Menu). Los archivos OGG originales están en Descargas del equipo y se generaron versiones MP3 optimizadas dentro de `public/media/`. El reproductor carga cada archivo solo cuando se solicita. El panel permite añadir MP3, WAV y OGG.
+
+Faltan fotografía profesional y CV en PDF. Se pueden añadir desde **Perfil y enlaces**. El secuenciador del laboratorio genera sonidos en el navegador y es independiente de las pistas publicadas.
 
 ## Traducción
 
-El sitio inicia en inglés y permite cambiar a español con el botón `ES`. El panel tiene campos separados para subtítulo y descripción en ambos idiomas. Revisa ambas versiones antes de publicar. Los nombres de juegos, marcas y enlaces se mantienen tal como fueron proporcionados.
+La página pública está íntegramente en español. El panel conserva campos separados en español e inglés para futuras actualizaciones, pero la página muestra la versión española. Los nombres propios de juegos y pistas se mantienen tal como fueron proporcionados.

@@ -9,3 +9,16 @@
 @media(max-width:760px){.projects,.music{padding-top:82px;padding-bottom:85px}.projects-heading,.music-layout{display:block}.projects-heading>p{margin-top:20px}.projects-grid{grid-template-columns:1fr}.project-card,.project-card:nth-child(4),.project-card:nth-child(5){grid-column:auto}.project-visual,.project-card:nth-child(5) .project-visual{height:255px}.music-copy{margin-top:25px}.music-wave{height:80px;margin-top:45px;gap:2px}}
 .project-visual:has(img){position:relative;display:grid;place-items:center;background:#121b24}.project-visual:has(img)::before{content:"";position:absolute;inset:-22px;background-image:var(--cover);background-size:cover;background-position:center;filter:blur(24px) brightness(.42);transform:scale(1.05)}.project-visual img{position:relative;z-index:1;object-fit:contain}.project-link{display:inline-flex;gap:12px;align-items:center;margin-top:19px;color:var(--acid);font-size:12px;font-weight:800;border-bottom:1px solid #789767;padding-bottom:5px}.project-link:hover{color:#e2ffbf}.contact-links{display:flex;gap:10px;flex-wrap:wrap;max-width:580px}.contact-links .button{min-width:130px}.about-photo{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}.brand-label{max-width:70px;line-height:1.15}
 .language-toggle{background:#18252b;border:1px solid #647c70;color:var(--acid);font:700 11px 'DM Mono',monospace;padding:11px;min-width:39px;min-height:39px;transition:background .2s}.language-toggle:hover{background:#294337}@media(max-width:760px){.language-toggle{margin-left:auto}}
+/* Pistas originales: controles nativos accesibles y una tarjeta por pieza. */
+.music-tracks{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:54px}
+.music-track{gap:18px;padding:23px;border:1px solid #38505a;background:linear-gradient(135deg,#1b2a33,#111a24);min-width:0;transition:border-color .2s,transform .2s}
+.music-track:hover{border-color:#9bcb85;transform:translateY(-2px)}
+.music-track-heading{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.music-track-number,.music-track-state{font:500 10px 'DM Mono',monospace;letter-spacing:.08em;color:var(--acid)}
+.music-track h3{font-size:19px;letter-spacing:-.03em;margin:0;flex:1}
+.music-track-state{color:#9eadb0;font-size:9px}
+.music-track audio{display:block;width:100%;height:48px;accent-color:var(--acid)}
+.music-instruction{font-size:13px!important;color:#93a6a7!important;margin-top:-15px!important}
+.about-links{display:flex;gap:30px;flex-wrap:wrap;margin-top:32px}
+@media(max-width:760px){.music-tracks{grid-template-columns:1fr;margin-top:35px}.music-track{padding:18px}.hero-pretitle{font-size:15px}.hero-content{padding-right:25px}}
+@media(max-width:420px){.hero h1{font-size:clamp(47px,12vw,57px)}.hero-eyebrow{white-space:normal;line-height:1.5}}

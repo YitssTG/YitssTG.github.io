@@ -1,5 +1,9 @@
 # Despliegue
 
+## Actualización de contenido
+
+La página pública se presenta en español y publica cinco archivos MP3 en `public/media/`. Los archivos OGG originales entregados por el usuario permanecen fuera del repositorio. El administrador local acepta MP3, WAV y OGG para futuras pistas.
+
 ## Repositorio y URL
 
 - Repositorio: <https://github.com/YitssTG/YitssTG.github.io>

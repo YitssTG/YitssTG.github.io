@@ -8,7 +8,7 @@ process.env.PORTFOLIO_ADMIN_PORT = String(port);
 await import('./server.mjs');
 const base = `http://127.0.0.1:${port}`;
 const request = (path, options = {}) => fetch(base + path, { ...options, signal:AbortSignal.timeout(60000) });
-let uploadedPath = '', token = '', original;
+let uploadedPath = '', uploadedAudioPath = '', token = '', original;
 
 try {
   const home = await request('/');
@@ -38,6 +38,12 @@ try {
   assert.match(uploadedPath,/^\/media\/qa-sample-webp-[a-f0-9]+\.webp$/);
   assert.equal((await request(uploadedPath)).status,200);
 
+  const audioUpload = await request('/api/upload?kind=audio&name=qa-sample.ogg',{method:'POST',headers:{...headers,'Content-Type':'audio/ogg'},body:Buffer.from('OggSqa-sample')});
+  assert.equal(audioUpload.status,200);
+  uploadedAudioPath = (await audioUpload.json()).path;
+  assert.match(uploadedAudioPath,/^\/media\/qa-sample-ogg-[a-f0-9]+\.ogg$/);
+  assert.equal((await request(uploadedAudioPath)).headers.get('content-type'),'audio/ogg');
+
   const edited = structuredClone(original);
   edited.projects[0].description.es += ' QA temporal.';
   const saved = await request('/api/content',{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(edited)});
@@ -57,7 +63,7 @@ try {
   const deployedFiles = await readdir(join(root,'dist'));
   assert.ok(!deployedFiles.includes('admin.js'));
   assert.ok(!deployedFiles.includes('tools'));
-  console.log('Portfolio Manager QA: 10 checks passed (read, auth, origin, upload validation, upload, media GET, edit, restore, preview, public bundle isolation).');
+  console.log('Portfolio Manager QA: 11 checks passed (read, auth, origin, upload validation, image upload, OGG upload, media GET, edit, restore, preview, public bundle isolation).');
 } catch (error) {
   console.error(error);
   process.exitCode = 1;
@@ -67,5 +73,7 @@ try {
   }
   if (uploadedPath) await unlink(join(root,'public',uploadedPath.slice(1))).catch(() => {});
   if (uploadedPath) await unlink(join(root,'dist',uploadedPath.slice(1))).catch(() => {});
+  if (uploadedAudioPath) await unlink(join(root,'public',uploadedAudioPath.slice(1))).catch(() => {});
+  if (uploadedAudioPath) await unlink(join(root,'dist',uploadedAudioPath.slice(1))).catch(() => {});
   process.exit();
 }
