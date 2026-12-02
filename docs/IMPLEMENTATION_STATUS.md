@@ -1,0 +1,34 @@
+# Estado de implementación
+
+Actualizado: 2026-12-02.
+
+## Implementado
+
+- Portafolio Astro estático con identidad IC, diseño adaptable, navegación móvil y selector EN/ES.
+- Cinco proyectos seleccionados: CyberDefense Coop, Taki Onqoy, Simulador de Avión, MythForge y Gatibara: Time To Hunt. Step GO fue retirado por instrucción posterior y confirmación explícita del usuario.
+- Portadas WebP reales para CyberDefense, Simulador, MythForge y Gatibara; dos capturas de Gatibara en galería y video enlazado desde itch.io.
+- Laboratorio interactivo: simulación de vuelo, enjambre y secuenciador de audio con Web Audio.
+- Sección Music & Sound Design independiente.
+- Portfolio Manager local con edición de proyectos, perfil, enlaces, pistas, archivos, galería y publicación con registro de comandos.
+- Astro 7, flujo de GitHub Actions y configuración de la URL raíz de GitHub Pages.
+
+## Pendiente antes de cerrar
+
+- Confirmar el estado final de GitHub Pages y verificar la URL pública tras el push.
+- Completar la revisión visual en navegador si la herramienta de interfaz vuelve a estar disponible. En este turno, Computer Use se detuvo porque no pudo identificar la URL del navegador en Windows; el navegador integrado tampoco alcanzó `localhost`.
+- Añadir fotografía, CV, música original y material de Taki Onqoy cuando el usuario los proporcione.
+
+## Arquitectura
+
+- `src/pages/index.astro`: web pública.
+- `src/styles/global.css` y `src/scripts/experience.ts`: estilo e interacciones.
+- `src/data/portfolio.json`: fuente de contenido editable.
+- `public/media/`: recursos estáticos publicados.
+- `tools/admin/`: servidor y panel **solo local**, excluidos del resultado `dist/`.
+- `.github/workflows/deploy.yml`: compilación y despliegue automático.
+
+## Seguridad y límites
+
+El administrador escucha solo en `127.0.0.1`, valida origen, sesión local, tipos de archivo y rutas. La vista pública es estática. `.local-backups`, dependencias y archivos temporales están ignorados por Git. El botón de publicación del administrador solo agrega `src/data/portfolio.json` y `public/media/` al commit para evitar incluir otros cambios sin revisión.
+
+Los commits se realizan con una dirección `users.noreply.github.com` para no exponer el correo privado de la configuración local de Git.

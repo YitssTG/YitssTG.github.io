@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import portfolio from '../data/portfolio.json';
+type Localized = { en: string; es: string };
+type Project = { id: string; title: string; subtitle: Localized; description: Localized; cover: string; gallery: string[]; videos: string[]; youtube: string[]; audio: string[]; url: string };
+type PortfolioData = { profile: { name: string; brand: string; title: string; bio: Localized; photo: string; cv: string; links: Record<string, string> }; projects: Project[]; music: { description: Localized; tracks: { title: string; file: string }[] } };
+const content = portfolio as PortfolioData;
+const base = import.meta.env.BASE_URL;
+const title = `${content.profile.brand} — ${content.profile.title}`;
+const description = 'Interactive portfolio of Ismael Santiago Carrasco Huamán. Game development, simulation, programming, multiplayer, AI, 3D environments and music production.';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090d16" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(`${base}og-card.svg`, Astro.site).toString()} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+    <div class="site-shell">
+      <header class="site-header" id="top">
+        <a class="brand" href="#top" aria-label={`${content.profile.brand}, back to top`}><span class="brand-mark">IC<span class="brand-period">.</span></span><span class="brand-label">{content.profile.brand.toUpperCase()}</span></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#work">Work</a><a href="#lab">Interactive lab</a><a href="#music">Music</a><a href="#about">About</a>
+        </nav>
+        <a class="header-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Cambiar a español">ES</button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+      </header>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="#work">Work</a><a href="#lab">Interactive lab</a><a href="#music">Music</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+      <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+          <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+          <div class="hero-grid" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="eyebrow hero-eyebrow"><span class="signal"></span> PORTFOLIO / 2026 <span class="eyebrow-line"></span> AVAILABLE FOR COLLABORATION</div>
+            <p class="hero-pretitle">Hello, I'm {content.profile.brand}.</p>
+            <h1 id="hero-title">I build <span class="italic-accent">worlds</span><br />you can <span class="outline-word">feel.</span></h1>
+            <p class="hero-description">Game Developer & Creative Designer exploring the space between systems, interaction, and emotion.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#work">Explore my work <span class="button-icon" aria-hidden="true">↘</span></a><a class="text-link" href="#lab">Enter the interactive lab <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="hero-side-note" aria-hidden="true">DESIGNING THE UNEXPECTED · BUILDING THE POSSIBLE</div>
+          <div class="hero-bottom"><div class="coordinates">BASED IN PERU<br />WORKING WORLDWIDE</div><div class="scroll-cue"><span class="scroll-track"><span></span></span> SCROLL TO EXPLORE</div><div class="hero-index">01 / 04</div></div>
+        </section>
+
+        <section class="intro section-wrap" aria-labelledby="intro-title">
+          <div class="section-kicker"><span class="kicker-mark">✳</span> WHAT I DO <span class="kicker-rule"></span> 01</div>
+          <div class="intro-layout"><h2 id="intro-title">Code is my medium.<br /><span>Experience is the result.</span></h2><div class="intro-copy"><p>I create interactive systems that invite people to explore, experiment, and connect. My practice spans game development, simulation, software engineering, and sound.</p><p class="muted">The experiments below are live, small-scale demonstrations built for this portfolio.</p></div></div>
+          <div class="discipline-list" aria-label="Areas of practice"><span>Game Development</span><span>Simulation</span><span>Creative Coding</span><span>Music Production</span></div>
+        </section>
+
+        <section class="projects section-wrap" id="work" aria-labelledby="projects-title">
+          <div class="section-kicker"><span class="kicker-mark">✳</span> SELECTED WORK <span class="kicker-rule"></span> 02</div>
+          <div class="projects-heading"><div><p class="overline">BUILT TO BE EXPERIENCED</p><h2 id="projects-title">Selected <em>projects.</em></h2></div><p>Five projects across my creative and technical practice. Explore the work, then visit the interactive lab below.</p></div>
+          <div class="projects-grid">
+            {content.projects.map((project, index) => (
+              <article class={`project-card project-card-${index % 5}`} id={project.id}>
+                <div class="project-visual" style={project.cover ? `--cover:url('${project.cover}')` : undefined}>
+                  {project.cover ? <img src={project.cover} alt={`${project.title} cover`} loading="lazy" /> : <div class="project-art" aria-hidden="true"><span class="project-glyph">{['◇', '✺', '◌', 'M', '↗'][index % 5]}</span><span class="project-art-label">IC / PROJECT {String(index + 1).padStart(2, '0')}</span></div>}
+                </div>
+                <div class="project-info"><span class="project-number">{String(index + 1).padStart(2, '0')} / {String(content.projects.length).padStart(2, '0')}</span><h3>{project.title}</h3><p class="project-subtitle" data-en={project.subtitle.en} data-es={project.subtitle.es}>{project.subtitle.en}</p>{project.description.en && <p class="project-description" data-en={project.description.en} data-es={project.description.es}>{project.description.en}</p>}{project.url && <a class="project-link" href={project.url} target="_blank" rel="noopener noreferrer">View on itch.io <span aria-hidden="true">↗</span></a>}</div>
+                {(project.gallery.length > 0 || project.videos.length > 0 || project.youtube.length > 0 || project.audio.length > 0) && <details class="project-details"><summary>Explore project media</summary><div class="project-media">{project.gallery.map((image) => <img src={image} alt={`${project.title} gallery image`} loading="lazy" />)}{project.videos.map((video) => <video src={video} controls preload="none" aria-label={`${project.title} video`} />)}{project.youtube.map((url) => <iframe src={url} title={`${project.title} video`} loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen />)}{project.audio.map((track) => <audio src={track} controls preload="none" aria-label={`${project.title} audio`} />)}</div></details>}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="lab section-wrap" id="lab" aria-labelledby="lab-title">
+          <div class="section-kicker"><span class="kicker-mark">✳</span> INTERACTIVE LAB <span class="kicker-rule"></span> 03</div>
+          <div class="lab-heading"><div><p class="overline">THREE SYSTEMS. INFINITE POSSIBILITIES.</p><h2 id="lab-title">Don't just look.<br /><em>Play.</em></h2></div><p>These original browser experiments turn my core disciplines into something you can touch. Use the controls and see the systems respond.</p></div>
+          <div class="lab-grid">
+            <article class="lab-card lab-card-flight" aria-labelledby="flight-title">
+              <div class="card-top"><span class="card-category">01 / SIMULATION</span><span class="live-badge"><span></span> LIVE SYSTEM</span></div>
+              <div class="lab-stage flight-stage"><canvas id="flight-canvas" aria-label="Interactive flight simulator visualization"></canvas><div class="stage-overlay stage-top"><span>FLIGHT / 001</span><span id="flight-altitude">ALT 1200 M</span></div><div class="flight-crosshair" aria-hidden="true"></div><div class="stage-overlay stage-bottom"><span id="flight-speed">VEL 000 KTS</span><span>WASD / DRAG</span></div></div>
+              <div class="card-content"><h3 id="flight-title">Flight Dynamics</h3><p>Steer a compact flight simulation. Banking, speed, and horizon react in real time.</p><div class="card-controls"><button class="mini-button" id="flight-toggle" type="button" aria-pressed="false">Start flight</button><span class="control-hint">WASD or pointer</span></div></div>
+            </article>
+            <article class="lab-card lab-card-swarm" aria-labelledby="swarm-title">
+              <div class="card-top"><span class="card-category">02 / ARTIFICIAL INTELLIGENCE</span><span class="live-badge"><span></span> LIVE SYSTEM</span></div>
+              <div class="lab-stage swarm-stage"><canvas id="swarm-canvas" aria-label="Interactive swarm behavior visualization"></canvas><div class="stage-overlay stage-top"><span>SWARM / 002</span><span id="swarm-mode">MODE: ORBIT</span></div><div class="stage-overlay stage-bottom"><span>AGENTS: 48</span><span>MOVE POINTER</span></div></div>
+              <div class="card-content"><h3 id="swarm-title">Emergent Behavior</h3><p>Watch simple steering rules create complex motion. Shift the field to change the swarm.</p><div class="card-controls"><button class="mini-button" id="swarm-toggle" type="button" aria-pressed="false">Switch to attract</button><span class="control-hint">Move over canvas</span></div></div>
+            </article>
+            <article class="lab-card lab-card-audio" aria-labelledby="audio-title">
+              <div class="card-top"><span class="card-category">03 / MUSIC PRODUCTION</span><span class="live-badge"><span></span> AUDIO ENGINE</span></div>
+              <div class="lab-stage audio-stage"><div class="audio-decoration" aria-hidden="true"><span></span><span></span><span></span></div><div class="audio-head"><span>SEQUENCE / 003</span><span id="tempo-label">110 BPM</span></div><div class="sequencer" id="sequencer" role="group" aria-label="Eight-step drum sequencer"><div class="seq-row" data-sound="kick"><span class="seq-label">KICK</span><div class="seq-steps"></div></div><div class="seq-row" data-sound="snare"><span class="seq-label">SNARE</span><div class="seq-steps"></div></div><div class="seq-row" data-sound="hat"><span class="seq-label">HI-HAT</span><div class="seq-steps"></div></div></div><div class="audio-foot">TAP A STEP TO CHANGE THE PATTERN</div></div>
+              <div class="card-content"><h3 id="audio-title">Rhythm Engine</h3><p>Compose a loop from synthesized sounds. Every note is generated directly in the browser.</p><div class="card-controls"><button class="mini-button" id="audio-toggle" type="button" aria-pressed="false">Play sequence</button><label class="tempo-control">TEMPO <input id="tempo" type="range" min="70" max="160" value="110" aria-label="Tempo in beats per minute" /></label></div></div>
+            </article>
+          </div>
+          <p class="lab-note"><span>✳</span> Every experiment is designed to run locally in your browser. Audio starts only when you press play.</p>
+        </section>
+
+        <section class="music section-wrap" id="music" aria-labelledby="music-title"><div class="section-kicker"><span class="kicker-mark">✳</span> MUSIC & SOUND DESIGN <span class="kicker-rule"></span> 04</div><div class="music-layout"><div><p class="overline">THE INVISIBLE DIMENSION</p><h2 id="music-title">Hear the<br /><em>experience.</em></h2></div><div class="music-copy"><p data-en={content.music.description.en} data-es={content.music.description.es}>{content.music.description.en}</p><a href="#audio-title" class="text-link">Try the rhythm engine <span aria-hidden="true">↗</span></a>{content.music.tracks.length > 0 && <div class="music-tracks">{content.music.tracks.map((track) => <div class="music-track"><span>{track.title}</span><audio src={track.file} controls preload="none" aria-label={track.title} /></div>)}</div>}</div></div><div class="music-wave" aria-hidden="true">{Array.from({length: 64}, (_,i) => <span style={`--bar:${12 + Math.abs(Math.sin(i * .73) * Math.cos(i * .19)) * 88}%`}></span>)}</div></section>
+
+        <section class="capabilities section-wrap" aria-labelledby="capabilities-title"><div class="section-kicker"><span class="kicker-mark">✳</span> CAPABILITIES <span class="kicker-rule"></span> 03</div><div class="capability-header"><h2 id="capabilities-title">From prototype<br />to <em>playable reality.</em></h2><p>Technical breadth with a creative point of view.</p></div><div class="capability-grid"><div><span class="cap-icon">◈</span><h3>Game & simulation</h3><p>Gameplay systems, mechanics, interactive prototypes, and simulation development.</p></div><div><span class="cap-icon">⌘</span><h3>Engineering</h3><p>Programming, multiplayer and networking, artificial intelligence, and interactive experiences.</p></div><div><span class="cap-icon">◎</span><h3>Worlds & sound</h3><p>3D environment development, creative design, and music production working together.</p></div></div></section>
+
+        <section class="about section-wrap" id="about" aria-labelledby="about-title"><div class="section-kicker"><span class="kicker-mark">✳</span> ABOUT <span class="kicker-rule"></span> 06</div><div class="about-layout"><div class="about-art" aria-hidden="true">{content.profile.photo ? <img class="about-photo" src={content.profile.photo} alt="" loading="lazy" /> : <><div class="about-ring ring-one"></div><div class="about-ring ring-two"></div><div class="about-core">IC<span>.</span></div></>}<span class="art-caption">SYSTEMS / FEELING / PLAY</span></div><div class="about-copy"><p class="overline">THE PERSON BEHIND THE PIXELS</p><h2 id="about-title">Curiosity is<br />the <em>engine.</em></h2><p data-en={`I'm ${content.profile.name}, a game developer and creative designer based in Peru. I enjoy building the invisible rules that make a digital world feel alive, then shaping how people experience them.`} data-es={`Soy ${content.profile.name}, desarrollador de videojuegos y diseñador creativo en Perú. Me gusta crear las reglas invisibles que hacen que un mundo digital cobre vida y dar forma a la experiencia de quienes lo exploran.`}>I'm {content.profile.name}, a game developer and creative designer based in Peru. I enjoy building the invisible rules that make a digital world feel alive, then shaping how people experience them.</p><p data-en={content.profile.bio.en} data-es={content.profile.bio.es}>{content.profile.bio.en}</p>{content.profile.cv && <a href={content.profile.cv} class="text-link" download>Download CV <span aria-hidden="true">↗</span></a>}</div></div></section>
+
+        <section class="contact section-wrap" id="contact" aria-labelledby="contact-title"><div class="section-kicker"><span class="kicker-mark">✳</span> NEXT QUEST <span class="kicker-rule"></span> 07</div><div class="contact-grid"><div><p class="overline">HAVE AN IDEA IN MIND?</p><h2 id="contact-title">Let's make<br /><em>something real.</em></h2><p>Games, simulations, interactive worlds, or sound. I'm open to collaborations that push ideas beyond the expected.</p><div class="contact-links">{content.profile.links.email && <a class="button button-primary contact-button" href={`mailto:${content.profile.links.email}`}>Send an email <span class="button-icon" aria-hidden="true">↗</span></a>}{content.profile.links.github && <a class="button button-primary contact-button" href={content.profile.links.github} target="_blank" rel="noopener noreferrer">GitHub <span class="button-icon" aria-hidden="true">↗</span></a>}{content.profile.links.linkedin && <a class="button button-primary contact-button" href={content.profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span class="button-icon" aria-hidden="true">↗</span></a>}{content.profile.links.itch && <a class="button button-primary contact-button" href={content.profile.links.itch} target="_blank" rel="noopener noreferrer">itch.io <span class="button-icon" aria-hidden="true">↗</span></a>}</div></div><div class="contact-side"><div class="contact-orbit" aria-hidden="true"><span>IC</span></div><p>PERU / WORLDWIDE</p></div></div></section>
+      </main>
+      <footer class="site-footer"><div class="footer-brand">IC<span>.</span></div><p>© {new Date().getFullYear()} {content.profile.brand}<br />{content.profile.title}</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+    </div>
+    <script src="../scripts/experience.ts"></script>
+  </body>
+</html>

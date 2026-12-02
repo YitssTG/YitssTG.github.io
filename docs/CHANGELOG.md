@@ -1,0 +1,12 @@
+# Registro de cambios
+
+## 2026-12-02 — Portfolio V2
+
+- Creado el proyecto Astro desde una carpeta que contenía únicamente `.git`.
+- Diseñada una experiencia editorial oscura con identidad IC, arte generativo de canvas y diseño adaptable.
+- Incorporados los proyectos definitivos, material real de itch.io y capturas aportadas por el usuario. Gatibara reemplaza Step GO por decisión confirmada.
+- Añadido soporte de contenido en español e inglés y navegación con cambio de idioma.
+- Añadidos simulador de vuelo, enjambre y secuenciador de audio originales para el laboratorio.
+- Creado Portfolio Manager local con guardado de JSON, carga de medios, conversión WebP, vista previa y publicación.
+- Añadidos GitHub Actions, README y documentación operativa.
+- Actualizado Astro a 7.4.14 tras una auditoría que detectó vulnerabilidades en la versión inicial; la nueva instalación reportó cero vulnerabilidades.

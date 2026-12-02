@@ -1,0 +1,124 @@
+{
+  "profile": {
+    "name": "Ismael Santiago Carrasco Huamán",
+    "brand": "Ismael Carrasco",
+    "title": "Game Developer & Creative Designer",
+    "bio": {
+      "en": "I build interactive systems where code, design, simulation, and sound come together.",
+      "es": "Creo sistemas interactivos en los que se unen código, diseño, simulación y sonido."
+    },
+    "photo": "",
+    "cv": "",
+    "links": {
+      "github": "https://github.com/YitssTG",
+      "linkedin": "https://www.linkedin.com/in/ismael-carrasco04/",
+      "itch": "https://yitsstg.itch.io/",
+      "email": "",
+      "website": ""
+    }
+  },
+  "projects": [
+    {
+      "id": "cyberdefense-coop",
+      "title": "CyberDefense Coop",
+      "subtitle": {
+        "en": "Cooperative cybersecurity simulation",
+        "es": "Simulación cooperativa de ciberseguridad"
+      },
+      "description": {
+        "en": "An educational Unity game about cyber defense. Two operators face scenarios inspired by real digital threats and make strategic decisions to protect systems and networks. Created with Alondra Alisson Rojas Araujo.",
+        "es": "Videojuego educativo en Unity sobre defensa cibernética. Dos operadores afrontan escenarios inspirados en amenazas digitales reales y toman decisiones estratégicas para proteger sistemas y redes. Creado junto a Alondra Alisson Rojas Araujo."
+      },
+      "cover": "/media/cyber-defense.webp",
+      "gallery": [],
+      "videos": [],
+      "youtube": [],
+      "audio": [],
+      "url": "https://yitsstg.itch.io/cyber-defense"
+    },
+    {
+      "id": "taki-onqoy",
+      "title": "Taki Onqoy",
+      "subtitle": {
+        "en": "Ministry of Culture game jam",
+        "es": "Game Jam del Ministerio de Cultura"
+      },
+      "description": {
+        "en": "A project developed for the Ministry of Culture game jam.",
+        "es": "Proyecto desarrollado para la Game Jam del Ministerio de Cultura."
+      },
+      "cover": "",
+      "gallery": [],
+      "videos": [],
+      "youtube": [],
+      "audio": [],
+      "url": ""
+    },
+    {
+      "id": "simulador-de-avion",
+      "title": "Simulador de Avión",
+      "subtitle": {
+        "en": "Flight simulation project",
+        "es": "Proyecto de simulación de vuelo"
+      },
+      "description": {
+        "en": "A flight simulation presented through an in-cockpit view, with navigation and flight telemetry visible in the provided screenshot.",
+        "es": "Simulación de vuelo con vista desde la cabina, navegación e indicadores de vuelo visibles en la captura proporcionada."
+      },
+      "cover": "/media/simulador-avion.webp",
+      "gallery": [],
+      "videos": [],
+      "youtube": [],
+      "audio": [],
+      "url": ""
+    },
+    {
+      "id": "mythforge",
+      "title": "MythForge",
+      "subtitle": {
+        "en": "Tower defense meets real-time action",
+        "es": "Tower defense y acción en tiempo real"
+      },
+      "description": {
+        "en": "A prototype combining tower defense with MOBA-style hero control. Build defenses, deploy troops, use QWER abilities and survive waves of techno-mythic enemies.",
+        "es": "Prototipo que combina tower defense con control de héroe estilo MOBA. Construye defensas, despliega tropas, usa habilidades QWER y resiste oleadas de enemigos tecno-míticos."
+      },
+      "cover": "/media/mythforge.webp",
+      "gallery": [],
+      "videos": [],
+      "youtube": [],
+      "audio": [],
+      "url": "https://yitsstg.itch.io/mythforge"
+    },
+    {
+      "id": "gatibara-time-to-hunt",
+      "title": "Gatibara: Time To Hunt",
+      "subtitle": {
+        "en": "Third-person action adventure",
+        "es": "Aventura de acción en tercera persona"
+      },
+      "description": {
+        "en": "Play as Nass'r, a cat-capybara hybrid escaping a genetic experiment. Combine elemental spells, explore the island and fight through a colorful Unity adventure.",
+        "es": "Juega como Nass'r, un híbrido de gato y capibara que escapa de un experimento genético. Combina hechizos elementales, explora la isla y combate en una colorida aventura creada en Unity."
+      },
+      "cover": "/media/gatibara.webp",
+      "gallery": [
+        "/media/gatibara-gameplay.webp",
+        "/media/gatibara-gameplay-2.webp"
+      ],
+      "videos": [],
+      "youtube": [
+        "https://www.youtube-nocookie.com/embed/Y3lZGtaUY00"
+      ],
+      "audio": [],
+      "url": "https://yitsstg.itch.io/gatibara-time-to-hunt"
+    }
+  ],
+  "music": {
+    "description": {
+      "en": "Sound is part of how an interactive world communicates. This space is reserved for original music and sound design work.",
+      "es": "El sonido es parte de cómo se comunica un mundo interactivo. Este espacio está reservado para música original y diseño sonoro."
+    },
+    "tracks": []
+  }
+}
