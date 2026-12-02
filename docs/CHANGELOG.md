@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-02 — Página más concisa
+
+- Eliminado el laboratorio interactivo a petición de Ismael: simulación de vuelo, enjambre y secuenciador.
+- Retirados sus enlaces de navegación y su código JavaScript; se conservaron la animación de portada y las cinco pistas musicales.
+- Renumerado Contacto como sección 04.
+
 ## 2026-12-02 — Presentación personal y música original
 
 - Reescrita la página pública en español, con biografía más visible y texto más breve. Se eliminaron las secciones genéricas y el selector de idioma público.

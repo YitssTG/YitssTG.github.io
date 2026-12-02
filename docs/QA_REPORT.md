@@ -1,5 +1,14 @@
 # Informe de QA
 
+## Retiro del laboratorio — 2026-12-02
+
+- `npm run check`: 0 errores, 0 advertencias y 0 sugerencias.
+- `npm run build`: correcto; una página estática generada.
+- `npm run test:content`: cinco proyectos y cinco pistas reproducibles verificados.
+- `npm run test:admin`: 11 comprobaciones aprobadas, incluida la vista previa local.
+- HTML compilado: no contiene el laboratorio, su enlace de navegación ni el secuenciador; conserva Sobre mí, Proyectos, Música, Contacto y las cinco pistas.
+- Código de cliente: eliminados los controladores de vuelo, enjambre y secuenciador; permanecen la animación de portada y la gestión de reproducción de pistas.
+
 ## Actualización del 2026-12-02: versión en español y música
 
 - `npm run check`: 0 errores, 0 advertencias y 0 sugerencias.

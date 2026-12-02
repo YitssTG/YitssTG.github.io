@@ -22,7 +22,7 @@ El perfil público de LinkedIn no permitió consultar sus detalles desde este en
 
 Se publican cinco piezas proporcionadas por Ismael: SpaceGame, MenuLost, SierraGame, GameV3 y Game (Menu). Los archivos OGG originales están en Descargas del equipo y se generaron versiones MP3 optimizadas dentro de `public/media/`. El reproductor carga cada archivo solo cuando se solicita. El panel permite añadir MP3, WAV y OGG.
 
-Faltan fotografía profesional y CV en PDF. Se pueden añadir desde **Perfil y enlaces**. El secuenciador del laboratorio genera sonidos en el navegador y es independiente de las pistas publicadas.
+Faltan fotografía profesional y CV en PDF. Se pueden añadir desde **Perfil y enlaces**. Las cinco pistas publicadas permanecen en la sección **Música y diseño sonoro**.
 
 ## Traducción
 

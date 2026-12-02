@@ -7,7 +7,7 @@ Actualizado: 2026-12-02.
 - Portafolio Astro estático en español con identidad IC, diseño adaptable y navegación móvil. La presentación destaca nombre, perfil, trabajo y música de Ismael.
 - Cinco proyectos seleccionados: CyberDefense Coop, Taki Onqoy, Simulador de Avión, MythForge y Gatibara: Time To Hunt. Step GO fue retirado por instrucción posterior y confirmación explícita del usuario.
 - Portadas WebP reales para CyberDefense, Simulador, MythForge y Gatibara; dos capturas de Gatibara en galería y video enlazado desde itch.io.
-- Laboratorio interactivo: simulación de vuelo, enjambre y secuenciador de audio con Web Audio.
+- El laboratorio interactivo fue retirado por petición posterior de Ismael. La animación de la portada y los reproductores de música permanecen activos.
 - Sección independiente de música y diseño sonoro con cinco reproductores: SpaceGame, MenuLost, SierraGame, GameV3 y Game (Menu). Los OGG aportados por el usuario se convirtieron a MP3 para la web.
 - Portfolio Manager local con edición de proyectos, perfil, enlaces, pistas, archivos, galería y publicación con registro de comandos.
 - Astro 7, flujo de GitHub Actions y configuración de la URL raíz de GitHub Pages.
