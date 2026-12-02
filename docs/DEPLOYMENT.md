@@ -4,6 +4,8 @@
 
 La página pública se presenta en español y publica cinco archivos MP3 en `public/media/`. Los archivos OGG originales entregados por el usuario permanecen fuera del repositorio. El administrador local acepta MP3, WAV y OGG para futuras pistas.
 
+Esta actualización se publicó mediante el commit `e48c1a9` y la [ejecución 46951254404](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46951254404), terminada correctamente. La página y los cinco MP3 respondieron HTTP 200; las rutas del administrador respondieron HTTP 404.
+
 ## Repositorio y URL
 
 - Repositorio: <https://github.com/YitssTG/YitssTG.github.io>

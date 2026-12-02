@@ -13,6 +13,7 @@ Actualizado: 2026-12-02.
 - Astro 7, flujo de GitHub Actions y configuración de la URL raíz de GitHub Pages.
 - GitHub Pages configurado en modo `workflow`; commit `4b1e827` enviado a `main`. Ejecución [46944638793](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46944638793) completada con éxito. URL pública <https://yitsstg.github.io/> verificada con HTTP 200 y los cinco proyectos.
 - Botón Publicar local probado de extremo a extremo: GitHub Actions [46945652349](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46945652349) terminó con éxito y la página pública respondió HTTP 200.
+- Actualización en español y cinco pistas publicada en el commit `e48c1a9`. El botón Publicar ejecutó check, validación de contenido, build, push y [GitHub Actions 46951254404](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46951254404), completado con éxito. Página y cinco MP3 verificados por HTTP 200; endpoints del administrador por HTTP 404.
 
 ## Pendiente antes de cerrar
 

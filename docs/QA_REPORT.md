@@ -11,7 +11,8 @@
 - HTML compilado: se verificaron los cinco nombres de pistas, cinco controles `<audio>`, los proyectos definitivos y la ausencia de código del administrador y del selector de idioma antiguo.
 - Decodificación completa con FFmpeg de los cinco MP3: correcta.
 - Revisión visual: Edge en modo sin interfaz no produjo capturas en este entorno; la inspección visual de escritorio y móvil sigue pendiente. Esto limita la verificación estética, aunque las reglas adaptables y la compilación pasaron.
-- Despliegue de esta actualización: pendiente hasta que se complete el push y la ejecución de GitHub Actions.
+- Despliegue: commit `e48c1a9` enviado a `main`; [GitHub Actions 46951254404](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46951254404) terminó `completed/success`.
+- Sitio público: HTTP 200, `lang="es"` y cinco reproductores. Los cinco MP3 respondieron HTTP 200 con tipo `audio/mp3` y tamaño esperado. `/admin.js` y `/api/content` respondieron HTTP 404.
 
 Fecha: 2026-12-02. Commit publicado inicialmente: `4b1e827`.
 
