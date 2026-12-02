@@ -4,6 +4,8 @@ Actualizado: 2026-12-02.
 
 ## Implementado
 
+- Portada con cinco capturas originales de producción musical convertidas a WebP, transición automática, desenfoque, degradado de contraste y alternativa estática para movimiento reducido. Los fondos se gestionan desde el Portfolio Manager local.
+
 - Portafolio Astro estático en español con identidad IC, diseño adaptable y navegación móvil. La presentación destaca nombre, perfil, trabajo y música de Ismael.
 - Cinco proyectos seleccionados: CyberDefense Coop, Taki Onqoy, Simulador de Avión, MythForge y Gatibara: Time To Hunt. Step GO fue retirado por instrucción posterior y confirmación explícita del usuario.
 - Portadas WebP reales para CyberDefense, Simulador, MythForge y Gatibara; dos capturas de Gatibara en galería y video enlazado desde itch.io.

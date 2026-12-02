@@ -23,6 +23,7 @@ try {
   original = await contentResponse.json();
   assert.equal(original.projects.length,5);
   assert.equal(original.projects.at(-1).title,'Gatibara: Time To Hunt');
+  assert.equal(original.profile.heroImages.length,5);
 
   const noToken = await request('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(original)});
   assert.equal(noToken.status,403);
@@ -46,9 +47,11 @@ try {
 
   const edited = structuredClone(original);
   edited.projects[0].description.es += ' QA temporal.';
+  edited.profile.heroImages.reverse();
   const saved = await request('/api/content',{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(edited)});
   assert.equal(saved.status,200);
   assert.match((await saved.json()).projects[0].description.es,/QA temporal/);
+  assert.equal((await request('/api/content').then(result => result.json())).profile.heroImages[0],original.profile.heroImages.at(-1));
   const restored = await request('/api/content',{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(original)});
   assert.equal(restored.status,200);
 
@@ -63,7 +66,7 @@ try {
   const deployedFiles = await readdir(join(root,'dist'));
   assert.ok(!deployedFiles.includes('admin.js'));
   assert.ok(!deployedFiles.includes('tools'));
-  console.log('Portfolio Manager QA: 11 checks passed (read, auth, origin, upload validation, image upload, OGG upload, media GET, edit, restore, preview, public bundle isolation).');
+  console.log('Portfolio Manager QA: 12 checks passed (read, auth, origin, upload validation, image upload, OGG upload, media GET, edit, hero order, restore, preview, public bundle isolation).');
 } catch (error) {
   console.error(error);
   process.exitCode = 1;

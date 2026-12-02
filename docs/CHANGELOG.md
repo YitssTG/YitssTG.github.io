@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-02 — Portada con capturas musicales
+
+- Incorporadas las cinco capturas `FONDO1.png` a `FONDO5.png` proporcionadas por Ismael como fondos de portada, optimizadas a WebP sin modificar los originales.
+- Añadida transición automática cada 6,5 segundos, desenfoque y degradado oscuro para mantener legible el título; con movimiento reducido se muestra una imagen estática.
+- Añadida gestión de fondos de portada al Portfolio Manager local: subir, retirar y reordenar imágenes.
+
 ## 2026-12-02 — Página más concisa
 
 - Eliminado el laboratorio interactivo a petición de Ismael: simulación de vuelo, enjambre y secuenciador.

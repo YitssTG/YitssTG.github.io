@@ -1,6 +1,6 @@
 # Ismael Carrasco — Portafolio
 
-Portafolio en español de Ismael Santiago Carrasco Huamán, construido con Astro. Incluye cinco proyectos, una biografía personal y cinco piezas musicales reproducibles. El sitio público y el administrador local son aplicaciones separadas.
+Portafolio en español de Ismael Santiago Carrasco Huamán, construido con Astro. Incluye cinco proyectos, una biografía personal, cinco piezas musicales reproducibles y una portada con fondos rotativos de su trabajo de producción musical. El sitio público y el administrador local son aplicaciones separadas.
 
 Sitio público: <https://yitsstg.github.io/>
 

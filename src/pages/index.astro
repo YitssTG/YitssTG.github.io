@@ -4,7 +4,7 @@ import portfolio from '../data/portfolio.json';
 
 type Localized = { en: string; es: string };
 type Project = { id: string; title: string; subtitle: Localized; description: Localized; cover: string; gallery: string[]; videos: string[]; youtube: string[]; audio: string[]; url: string };
-type PortfolioData = { profile: { name: string; brand: string; title: string; bio: Localized; photo: string; cv: string; links: Record<string, string> }; projects: Project[]; music: { description: Localized; tracks: { title: string; file: string }[] } };
+type PortfolioData = { profile: { name: string; brand: string; title: string; bio: Localized; photo: string; cv: string; heroImages: string[]; links: Record<string, string> }; projects: Project[]; music: { description: Localized; tracks: { title: string; file: string }[] } };
 const content = portfolio as PortfolioData;
 const base = import.meta.env.BASE_URL;
 const title = `${content.profile.brand} — ${content.profile.title}`;
@@ -41,6 +41,9 @@ const description = 'Portafolio de Ismael Santiago Carrasco Huamán: videojuegos
 
       <main id="main">
         <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-background" aria-hidden="true">
+            {content.profile.heroImages.map((image, index) => <img class={`hero-background-slide${index === 0 ? ' is-active' : ''}`} src={`${base}${image.replace(/^\//, '')}`} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />)}
+          </div>
           <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
           <div class="hero-grid" aria-hidden="true"></div>
           <div class="hero-content">

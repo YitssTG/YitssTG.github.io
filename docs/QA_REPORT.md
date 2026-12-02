@@ -1,5 +1,13 @@
 # Informe de QA
 
+## Fondos rotativos de portada — 2026-12-02
+
+- `npm run check`: 0 errores y 0 advertencias.
+- `npm run test:content`: cinco fondos y once medios anteriores presentes; dieciséis archivos locales verificados.
+- `npm run test:admin`: doce comprobaciones aprobadas, incluida la conservación del orden de fondos tras guardar y restaurar.
+- Los cinco PNG se convirtieron a WebP y suman aproximadamente 477 KB; los originales en Descargas no fueron modificados.
+- El navegador integrado no pudo abrir `localhost:4321` en este entorno (`ERR_CONNECTION_TIMED_OUT`); la revisión visual de la versión publicada se hará tras el despliegue si el navegador permite abrir la URL pública.
+
 ## Retiro del laboratorio — 2026-12-02
 
 - `npm run check`: 0 errores, 0 advertencias y 0 sugerencias.

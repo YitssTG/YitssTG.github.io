@@ -68,7 +68,7 @@ function validateContent(input) {
   const links = input.profile?.links || {};
   const email = cleanText(links.email, 200);
   return {
-    profile: { name:cleanText(input.profile?.name, 120), brand:cleanText(input.profile?.brand, 120), title:cleanText(input.profile?.title, 150), bio:localized(input.profile?.bio), photo:cleanMedia(input.profile?.photo), cv:cleanMedia(input.profile?.cv), links:{ github:cleanUrl(links.github), linkedin:cleanUrl(links.linkedin), itch:cleanUrl(links.itch), email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '', website:cleanUrl(links.website) } },
+    profile: { name:cleanText(input.profile?.name, 120), brand:cleanText(input.profile?.brand, 120), title:cleanText(input.profile?.title, 150), bio:localized(input.profile?.bio), photo:cleanMedia(input.profile?.photo), cv:cleanMedia(input.profile?.cv), heroImages:cleanList(input.profile?.heroImages), links:{ github:cleanUrl(links.github), linkedin:cleanUrl(links.linkedin), itch:cleanUrl(links.itch), email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '', website:cleanUrl(links.website) } },
     projects,
     music:{ description:localized(input.music?.description), tracks:Array.isArray(input.music?.tracks) ? input.music.tracks.slice(0, 50).map(track => ({ title:cleanText(track?.title, 120), file:cleanMedia(track?.file) })).filter(track => track.title && track.file) : [] }
   };

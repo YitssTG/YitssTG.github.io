@@ -16,6 +16,8 @@ Las imágenes optimizadas están en `public/media/`. El panel acepta PNG, JPG y 
 
 ## Perfil, música y enlaces
 
+La portada muestra, en este orden, `FONDO1.png`, `FONDO2.png`, `FONDO3.png`, `FONDO4.png` y `FONDO5.png` como capturas de producción musical. Las versiones publicadas son `public/media/hero-fondo-1.webp` a `hero-fondo-5.webp` (aproximadamente 477 KB en conjunto). Se ven desenfocadas detrás del texto y cambian cada 6,5 segundos. En **Perfil y enlaces → Fondos de portada** puedes subir nuevas imágenes, retirarlas y cambiar su orden. La opción de movimiento reducido deja visible el primer fondo.
+
 Los enlaces GitHub, LinkedIn e itch.io están cargados. No se publicó una dirección de correo obtenida de la configuración de Git porque el usuario no la indicó como contacto público.
 
 El perfil público de LinkedIn no permitió consultar sus detalles desde este entorno. La biografía usa únicamente el nombre, especialidades y proyectos confirmados por Ismael; no se añadieron empleos, estudios ni premios sin verificar.

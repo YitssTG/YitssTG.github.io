@@ -9,6 +9,13 @@
     },
     "photo": "",
     "cv": "",
+    "heroImages": [
+      "/media/hero-fondo-1.webp",
+      "/media/hero-fondo-2.webp",
+      "/media/hero-fondo-3.webp",
+      "/media/hero-fondo-4.webp",
+      "/media/hero-fondo-5.webp"
+    ],
     "links": {
       "github": "https://github.com/YitssTG",
       "linkedin": "https://www.linkedin.com/in/ismael-carrasco04/",

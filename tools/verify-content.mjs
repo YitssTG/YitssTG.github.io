@@ -16,6 +16,8 @@ assert.ok(content.music.description.en && content.music.description.es,'Missing 
 const media = new Set();
 function add(path) { if (path) media.add(path); }
 add(content.profile.photo); add(content.profile.cv);
+for (const image of content.profile.heroImages || []) add(image);
+assert.equal(content.profile.heroImages.length,5,'Expected five hero images');
 for (const project of content.projects) {
   assert.ok(project.subtitle.en && project.subtitle.es, `${project.title}: missing subtitle translation`);
   assert.ok(project.description.en && project.description.es, `${project.title}: missing description translation`);

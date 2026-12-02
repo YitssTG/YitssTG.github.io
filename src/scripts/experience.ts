@@ -93,6 +93,30 @@ function draw(time: number) {
 animationFrame = requestAnimationFrame(draw);
 window.addEventListener('pagehide', () => cancelAnimationFrame(animationFrame));
 
+const heroSlides = [...document.querySelectorAll<HTMLElement>('.hero-background-slide')];
+let slideTimer: number | undefined;
+let activeSlide = 0;
+function syncSlides() {
+  heroSlides.forEach((slide, index) => slide.classList.toggle('is-active', index === activeSlide));
+}
+function updateSlideshow() {
+  window.clearInterval(slideTimer);
+  slideTimer = undefined;
+  if (reducedMotion.matches || heroSlides.length < 2) {
+    activeSlide = 0;
+    syncSlides();
+    return;
+  }
+  slideTimer = window.setInterval(() => {
+    if (document.hidden) return;
+    activeSlide = (activeSlide + 1) % heroSlides.length;
+    syncSlides();
+  }, 6500);
+}
+updateSlideshow();
+reducedMotion.addEventListener('change', updateSlideshow);
+window.addEventListener('pagehide', () => window.clearInterval(slideTimer));
+
 const tracks = [...document.querySelectorAll<HTMLAudioElement>('.music-track audio')];
 tracks.forEach(track => {
   const state = track.closest('.music-track')?.querySelector<HTMLElement>('.music-track-state');
