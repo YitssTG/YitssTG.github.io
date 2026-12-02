@@ -24,10 +24,10 @@
 @media(max-width:420px){.hero h1{font-size:clamp(47px,12vw,57px)}.hero-eyebrow{white-space:normal;line-height:1.5}}
 /* Las cinco capturas de producción musical forman una portada rotativa. */
 .hero-background{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.hero-background-slide{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;opacity:0;transform:scale(1.055);filter:blur(7px) brightness(.72) saturate(.8);transition:opacity 1.4s ease}
+.hero-background-slide{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;opacity:0;transform:scale(1.045);filter:blur(5px) brightness(1.12) saturate(.9);transition:opacity 1.4s ease}
 .hero-background-slide.is-active{opacity:1}
-.hero::after{background:linear-gradient(90deg,#090d16 0%,#090d16e8 27%,#090d1694 65%,#090d1650 100%),linear-gradient(0deg,#090d16 0%,transparent 31%,#090d1670 100%)}
-.hero-canvas{opacity:.42}
+.hero::after{background:linear-gradient(90deg,#090d16f2 0%,#090d16e0 30%,#090d1678 64%,#090d1628 100%),linear-gradient(0deg,#090d16 0%,transparent 32%,#090d1658 100%)}
+.hero-canvas{opacity:.32}
 .hero-grid{opacity:.12}
-@media(max-width:760px){.hero-background-slide{object-position:56% center;filter:blur(6px) brightness(.65) saturate(.75)}.hero::after{background:linear-gradient(90deg,#090d16ed,#090d16a8 75%,#090d1680),linear-gradient(0deg,#090d16,transparent 35%,#090d1680)}}
+@media(max-width:760px){.hero-background-slide{object-position:56% center;filter:blur(5px) brightness(.93) saturate(.85)}.hero::after{background:linear-gradient(90deg,#090d16e9,#090d16a3 75%,#090d1675),linear-gradient(0deg,#090d16,transparent 35%,#090d1670)}}
 @media(prefers-reduced-motion:reduce){.hero-background-slide{transition:none}}
