@@ -6,7 +6,9 @@
 - `npm run test:content`: cinco fondos y once medios anteriores presentes; dieciséis archivos locales verificados.
 - `npm run test:admin`: doce comprobaciones aprobadas, incluida la conservación del orden de fondos tras guardar y restaurar.
 - Los cinco PNG se convirtieron a WebP y suman aproximadamente 477 KB; los originales en Descargas no fueron modificados.
-- El navegador integrado no pudo abrir `localhost:4321` en este entorno (`ERR_CONNECTION_TIMED_OUT`); la revisión visual de la versión publicada se hará tras el despliegue si el navegador permite abrir la URL pública.
+- El navegador integrado no pudo abrir `localhost:4321` (`ERR_CONNECTION_TIMED_OUT`), así que la revisión visual se hizo sobre la página pública. La primera captura de escritorio reveló demasiado oscurecimiento; se corrigieron luminosidad, desenfoque y degradado. La captura posterior mostró las imágenes reconocibles y el texto legible; en móvil a 390 × 844 px, título, navegación y botones quedaron legibles.
+- En el navegador, las cinco imágenes cargaron y la clase activa avanzó automáticamente. La página pública respondió HTTP 200 y cada WebP respondió HTTP 200 con `image/webp`.
+- GitHub Actions: [ejecución 46956418579](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46956418579), `completed/success`, con el ajuste visual final.
 
 ## Retiro del laboratorio — 2026-12-02
 

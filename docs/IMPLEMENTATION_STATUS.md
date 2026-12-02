@@ -5,6 +5,7 @@ Actualizado: 2026-12-02.
 ## Implementado
 
 - Portada con cinco capturas originales de producción musical convertidas a WebP, transición automática, desenfoque, degradado de contraste y alternativa estática para movimiento reducido. Los fondos se gestionan desde el Portfolio Manager local.
+- Portada publicada y revisada visualmente en escritorio y móvil. La [ejecución 46956418579](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46956418579) terminó con éxito; la URL pública y los cinco fondos respondieron HTTP 200.
 
 - Portafolio Astro estático en español con identidad IC, diseño adaptable y navegación móvil. La presentación destaca nombre, perfil, trabajo y música de Ismael.
 - Cinco proyectos seleccionados: CyberDefense Coop, Taki Onqoy, Simulador de Avión, MythForge y Gatibara: Time To Hunt. Step GO fue retirado por instrucción posterior y confirmación explícita del usuario.

@@ -1,5 +1,9 @@
 # Despliegue
 
+## Portada con fondos rotativos
+
+Los cinco fondos optimizados de la portada están en `public/media/hero-fondo-1.webp` a `hero-fondo-5.webp` y sus rutas se guardan en `src/data/portfolio.json`. Se publicaron con éxito; [GitHub Actions 46956418579](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46956418579) terminó correctamente y cada imagen respondió HTTP 200.
+
 ## Actualización de contenido
 
 La página pública se presenta en español y publica cinco archivos MP3 en `public/media/`. Los archivos OGG originales entregados por el usuario permanecen fuera del repositorio. El administrador local acepta MP3, WAV y OGG para futuras pistas.
