@@ -31,3 +31,13 @@
 .hero-grid{opacity:.12}
 @media(max-width:760px){.hero-background-slide{object-position:56% center;filter:blur(5px) brightness(.93) saturate(.85)}.hero::after{background:linear-gradient(90deg,#090d16e9,#090d16a3 75%,#090d1675),linear-gradient(0deg,#090d16,transparent 35%,#090d1670)}}
 @media(prefers-reduced-motion:reduce){.hero-background-slide{transition:none}}
+/* El movimiento sigue el estado de reproducción sin intervenir en el audio nativo. */
+.music-track-visual{height:27px;display:flex;align-items:center;justify-content:space-between;gap:3px;opacity:.38;transition:opacity .3s ease}
+.music-track-visual span{display:block;flex:1;max-width:5px;height:var(--bar);border-radius:4px;background:linear-gradient(180deg,var(--acid),#4a9d86);transform-origin:center}
+.music-track.is-playing{border-color:#a8df76;background:linear-gradient(135deg,#20312e,#121e28);box-shadow:0 0 28px #b8f56316,inset 0 0 0 1px #b8f56320}
+.music-track.is-playing .music-track-visual{opacity:1}
+.music-track.is-playing .music-track-state{color:var(--acid)}
+.music-track.is-playing .music-track-visual span,.music-wave.is-playing span{animation:music-beat var(--speed) ease-in-out var(--delay) infinite alternate}
+.music-wave.is-playing{opacity:1}
+@keyframes music-beat{from{transform:scaleY(.34);filter:brightness(.72)}to{transform:scaleY(1.24);filter:brightness(1.25)}}
+@media(prefers-reduced-motion:reduce){.music-track-visual span,.music-wave span{animation:none!important}.music-track-visual{transition:none}}

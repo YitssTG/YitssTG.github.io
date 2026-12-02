@@ -118,12 +118,21 @@ reducedMotion.addEventListener('change', updateSlideshow);
 window.addEventListener('pagehide', () => window.clearInterval(slideTimer));
 
 const tracks = [...document.querySelectorAll<HTMLAudioElement>('.music-track audio')];
+const musicWave = document.querySelector<HTMLElement>('.music-wave');
+function syncMusicVisuals() {
+  tracks.forEach(track => {
+    const playing = !track.paused && !track.ended;
+    track.closest('.music-track')?.classList.toggle('is-playing', playing);
+    const state = track.closest('.music-track')?.querySelector<HTMLElement>('.music-track-state');
+    if (state) state.textContent = playing ? 'REPRODUCIENDO' : track.paused && track.currentTime > 0 && !track.ended ? 'EN PAUSA' : 'LISTA PARA ESCUCHAR';
+  });
+  musicWave?.classList.toggle('is-playing', tracks.some(track => !track.paused && !track.ended));
+}
 tracks.forEach(track => {
-  const state = track.closest('.music-track')?.querySelector<HTMLElement>('.music-track-state');
   track.addEventListener('play', () => {
     tracks.filter(other => other !== track).forEach(other => other.pause());
-    if (state) state.textContent = 'REPRODUCIENDO';
+    syncMusicVisuals();
   });
-  track.addEventListener('pause', () => { if (state) state.textContent = 'EN PAUSA'; });
-  track.addEventListener('ended', () => { if (state) state.textContent = 'LISTA PARA ESCUCHAR'; });
+  track.addEventListener('pause', syncMusicVisuals);
+  track.addEventListener('ended', syncMusicVisuals);
 });
