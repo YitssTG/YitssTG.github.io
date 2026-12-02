@@ -2,6 +2,8 @@
 
 Interactive, static Astro portfolio for Ismael Santiago Carrasco Huamán. The public website and the local Portfolio Manager are separate applications.
 
+Public site: <https://yitsstg.github.io/>
+
 ## Local development
 
 ```bash

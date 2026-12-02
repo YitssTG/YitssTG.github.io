@@ -1,6 +1,6 @@
 # Informe de QA
 
-Fecha: 2026-12-02. El estado final de despliegue se añadirá después del push.
+Fecha: 2026-12-02. Commit publicado inicialmente: `4b1e827`.
 
 ## Compilación y tipos
 
@@ -28,8 +28,16 @@ Fecha: 2026-12-02. El estado final de despliegue se añadirá después del push.
 
 - Capturas e imágenes oficiales convertidas a WebP sin deformar su proporción; las portadas usan `object-fit: contain`.
 - Material de Gatibara enlazado a la ficha de itch.io y video de YouTube de esa ficha.
-- El directorio `dist/` se revisará antes del push para confirmar que no contiene el administrador ni archivos privados.
+- `dist/` contiene 11 archivos: sitio, estilos, script, metadatos e imágenes. No contiene el administrador, endpoints, copias locales ni archivos de prueba.
 - API de GitHub Pages: cambio de modo `legacy` a `workflow` confirmado por lectura posterior.
+
+## Despliegue público
+
+- GitHub Actions [run 46944638793](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46944638793): `completed / success` para `4b1e827`.
+- <https://yitsstg.github.io/>: HTTP 200, HTML contiene los cinco proyectos y no contiene el Portfolio Manager.
+- CSS y JavaScript compilados: ambos HTTP 200.
+- Portadas de CyberDefense, MythForge y Gatibara: HTTP 200, `image/webp`.
+- `/admin.js` y `/api/content` en la URL pública: HTTP 404.
 
 ## Navegador y diseño adaptable
 

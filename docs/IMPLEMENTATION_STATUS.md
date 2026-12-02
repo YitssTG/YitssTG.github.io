@@ -11,10 +11,10 @@ Actualizado: 2026-12-02.
 - Sección Music & Sound Design independiente.
 - Portfolio Manager local con edición de proyectos, perfil, enlaces, pistas, archivos, galería y publicación con registro de comandos.
 - Astro 7, flujo de GitHub Actions y configuración de la URL raíz de GitHub Pages.
+- GitHub Pages configurado en modo `workflow`; commit `4b1e827` enviado a `main`. Ejecución [46944638793](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46944638793) completada con éxito. URL pública <https://yitsstg.github.io/> verificada con HTTP 200 y los cinco proyectos.
 
 ## Pendiente antes de cerrar
 
-- Confirmar el estado final de GitHub Pages y verificar la URL pública tras el push.
 - Completar la revisión visual en navegador si la herramienta de interfaz vuelve a estar disponible. En este turno, Computer Use se detuvo porque no pudo identificar la URL del navegador en Windows; el navegador integrado tampoco alcanzó `localhost`.
 - Añadir fotografía, CV, música original y material de Taki Onqoy cuando el usuario los proporcione.
 

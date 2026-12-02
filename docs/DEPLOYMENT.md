@@ -23,6 +23,8 @@ GitHub Pages debe usar **GitHub Actions** como fuente de compilación. Si la API
 
 El 2026-12-02 se verificó mediante la API autenticada que el repositorio tenía Pages en modo `legacy`, y se cambió a `workflow` (HTTP 204; lectura posterior confirmó `build_type: workflow`).
 
+El primer despliegue se ejecutó con éxito en [GitHub Actions, run 46944638793](https://github.com/YitssTG/YitssTG.github.io/actions/runs/46944638793) para el commit `4b1e827`. La página pública respondió HTTP 200 con los cinco proyectos. CSS, JavaScript y las imágenes consultadas también respondieron HTTP 200.
+
 ## Qué se publica
 
 Solo `dist/`: HTML, CSS, JavaScript e imágenes/audio/video/PDF referenciados desde `public/`. `tools/admin/`, su servidor, endpoints, tokens de sesión y copias de seguridad locales no forman parte de `dist/`.

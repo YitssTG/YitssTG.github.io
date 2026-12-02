@@ -10,3 +10,4 @@
 - Creado Portfolio Manager local con guardado de JSON, carga de medios, conversión WebP, vista previa y publicación.
 - Añadidos GitHub Actions, README y documentación operativa.
 - Actualizado Astro a 7.4.14 tras una auditoría que detectó vulnerabilidades en la versión inicial; la nueva instalación reportó cero vulnerabilidades.
+- Configurado GitHub Pages con GitHub Actions mediante la API oficial, enviado el proyecto a `main` y verificada la publicación pública en <https://yitsstg.github.io/>.
